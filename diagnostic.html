@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnostic gratuit en 2 semaines sur export GTB · TwinOS par NRJMind</title>
+<meta name="description" content="Envoyez un export de votre GTB : en 2 semaines, nous vous rendons un diagnostic chiffré du chauffage (chauffe à vide, loi d'eau, surchauffes, gisement sans travaux). Gratuit, sans engagement.">
+<link rel="canonical" href="https://energymind.io/diagnostic.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://energymind.io/diagnostic.html">
+<meta property="og:title" content="Diagnostic chauffage gratuit en 2 semaines, à partir d'un export GTB">
+<meta property="og:description" content="Un fichier CSV de votre GTB, et vous recevez un diagnostic chiffré : chauffe à vide, loi d'eau, surchauffes, gisement sans travaux.">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#080809">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23F5C400'/%3E%3Cpath d='M8 3L13 5.9V10.1L8 13L3 10.1V5.9L8 3Z' fill='none' stroke='%23080809' stroke-width='1.3'/%3E%3Ccircle cx='8' cy='8' r='1.7' fill='%23080809'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="./" class="nav-logo" aria-label="NRJMind, accueil">
+    <span class="logo-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L14 5.5V10.5L8 14L2 10.5V5.5L8 2Z" stroke="#080809" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="#080809"/></svg></span>
+    NRJMind <span class="product">· <b>TwinOS</b></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#offre">L'offre</a></li>
+    <li><a href="#export">L'export</a></li>
+    <li><a href="#demande">Demander</a></li>
+  </ul>
+  <a href="#demande" class="nav-cta">Demander mon diagnostic</a>
+</nav>
+
+<main class="diag">
+
+<!-- ─── EN-TÊTE ─── -->
+<section id="offre" class="diag-hero">
+  <div class="container">
+    <span class="hero-tag">Diagnostic gratuit · 2 semaines · sans engagement</span>
+    <h1 class="hero-title">Envoyez un export de votre GTB.<br><span class="accent">Recevez ce que votre chauffage gaspille.</span></h1>
+    <p class="hero-sub">Pas de visite, pas de matériel, pas de pilote à signer : un fichier CSV ou Excel suffit. En 2 semaines, nous vous rendons un diagnostic chiffré, avec un niveau de confiance pour chaque chiffre.</p>
+    <div class="hero-actions">
+      <a href="#demande" class="btn-primary">Remplir le questionnaire</a>
+      <a href="#export" class="btn-ghost">Que faut-il exporter ?</a>
+    </div>
+
+    <div class="diag-grid">
+      <div class="pilot-card">
+        <h3>Ce que vous recevez</h3>
+        <ul class="check-list">
+          <li><strong>Chauffe à vide</strong> : chaleur livrée la nuit, le week-end, en vacances, et pièces vides maintenues en température</li>
+          <li><strong>Loi d'eau</strong> : la courbe réelle de chaque circuit, ses retouches manuelles, les circuits trop chauds</li>
+          <li><strong>Dérives et confort</strong> : surchauffes, chauffage par temps doux, vannes et capteurs suspects</li>
+          <li><strong>Gisement chiffré</strong> sans travaux, en kWh et en euros par an, avec un niveau de confiance selon l'ASHRAE Guideline 14</li>
+          <li>Une restitution en visio de 45 minutes et le rapport en PDF</li>
+        </ul>
+      </div>
+      <div class="pilot-card">
+        <h3>Comment ça se passe</h3>
+        <ol class="steps">
+          <li><span>J0</span>Vous remplissez le questionnaire ci-dessous et nous transmettez l'export.</li>
+          <li><span>J1–J2</span>Nous vérifions les données. S'il manque un point, une seule question groupée.</li>
+          <li><span>J3–J9</span>Analyse : jumeau calé sur vos mesures, testé sur une période qu'il n'a jamais vue.</li>
+          <li><span>J10</span>Restitution et rapport. Vous décidez seuls de la suite.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="honesty">
+      <strong>En toute transparence :</strong> pour ce diagnostic, votre export est reçu sur le serveur de NRJMind et analysé sur son poste, sans service cloud ni IA en ligne, puis effacé 3 mois après la remise du rapport. C'est différent de TwinOS installé, qui tourne entièrement chez vous. Si aucune donnée ne doit sortir de vos murs, nous pouvons faire le diagnostic sur votre propre poste.
+    </div>
+  </div>
+</section>
+
+<!-- ─── L'EXPORT ─── -->
+<section id="export">
+  <div class="container">
+    <div class="section-head">
+      <div class="label">L'export demandé</div>
+      <h2>Ce que votre GTB sait déjà sortir</h2>
+      <p>Exportez dans le format natif de votre superviseur : CSV ou Excel, une colonne par point ou une ligne par mesure, zip accepté. Personne n'a à reformater quoi que ce soit.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="diag-table">
+        <thead><tr><th>Point</th><th>Priorité</th><th>Pourquoi</th></tr></thead>
+        <tbody>
+          <tr><td>Température extérieure</td><td><span class="prio p1">Indispensable</span></td><td>Sans elle, ni loi d'eau ni signature énergétique</td></tr>
+          <tr><td>Température de départ eau, par circuit</td><td><span class="prio p1">Indispensable</span></td><td>Mesure la loi d'eau réelle et ses retouches</td></tr>
+          <tr><td>Température de retour eau, par circuit</td><td><span class="prio p1">Indispensable</span></td><td>Puissance et chauffe à vide</td></tr>
+          <tr><td>Compteurs d'énergie chaleur</td><td><span class="prio p1">Indispensable</span></td><td>Chiffrer le gisement en kWh</td></tr>
+          <tr><td>Consigne de départ, loi d'eau programmée</td><td><span class="prio p2">Très utile</span></td><td>Distinguer le réglage voulu de la dérive</td></tr>
+          <tr><td>Températures et consignes des pièces</td><td><span class="prio p2">Très utile</span></td><td>Confort, surchauffe, réduit réel</td></tr>
+          <tr><td>Vannes 3 voies, pompes</td><td><span class="prio p3">Utile</span></td><td>Vannes bloquées, pompes toujours en marche</td></tr>
+          <tr><td>Présence, CO₂, électricité, gaz</td><td><span class="prio p3">Bonus</span></td><td>Pièces vides chauffées, vision complète</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="diag-facts">
+      <div><b>Pas de temps</b>15 minutes idéalement, 1 heure au minimum</div>
+      <div><b>Durée</b>Au moins une saison de chauffe complète, idéalement 12 à 24 mois</div>
+      <div><b>Données personnelles</b>Aucune : points collectifs seulement, ni noms d'occupants, ni consommations par logement</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── QUESTIONNAIRE ─── -->
+<section id="demande">
+  <div class="container">
+    <div class="section-head">
+      <div class="label">Questionnaire</div>
+      <h2>Demander mon diagnostic</h2>
+      <p>Cinq minutes. Les champs marqués d'un astérisque sont obligatoires ; pour le reste, « je ne sais pas » est une bonne réponse.</p>
+    </div>
+
+    <div class="contact-form diag-form">
+      <form id="diagForm" novalidate>
+
+        <fieldset>
+          <legend>1 · Vous</legend>
+          <div class="form-row">
+            <div class="form-group"><label for="nom">Nom et prénom *</label><input type="text" id="nom" name="nom" autocomplete="name" required></div>
+            <div class="form-group"><label for="organisation">Organisation *</label><input type="text" id="organisation" name="organisation" autocomplete="organization" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="email">E-mail professionnel *</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+            <div class="form-group"><label for="telephone">Téléphone</label><input type="tel" id="telephone" name="telephone" autocomplete="tel"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="fonction">Fonction</label><input type="text" id="fonction" name="fonction" autocomplete="organization-title" placeholder="Responsable technique, chargé d'affaires…"></div>
+            <div class="form-group"><label for="profil">Vous êtes *</label>
+              <select id="profil" name="profil" required>
+                <option value="">Choisir…</option>
+                <option>Exploitant ou mainteneur CVC</option>
+                <option>Intégrateur GTB</option>
+                <option>Bailleur social</option>
+                <option>Syndic de copropriété</option>
+                <option>Collectivité</option>
+                <option>Propriétaire ou gestionnaire de bâtiments tertiaires</option>
+                <option>Autre</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2 · Le bâtiment</legend>
+          <div class="form-row">
+            <div class="form-group"><label for="usage">Usage principal *</label>
+              <select id="usage" name="usage" required>
+                <option value="">Choisir…</option>
+                <option>Bureaux</option>
+                <option>Enseignement</option>
+                <option>Santé, EHPAD</option>
+                <option>Logement collectif</option>
+                <option>Équipement sportif ou culturel</option>
+                <option>Commerce</option>
+                <option>Industrie, laboratoire</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="ville">Commune ou code postal *</label><input type="text" id="ville" name="ville" required placeholder="13001"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="surface">Surface chauffée (m²)</label><input type="number" id="surface" name="surface" min="0" step="1" placeholder="3500"></div>
+            <div class="form-group"><label for="nb_batiments">Nombre de bâtiments concernés</label><input type="number" id="nb_batiments" name="nb_batiments" min="1" step="1" value="1"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3 · Le chauffage</legend>
+          <div class="form-row">
+            <div class="form-group"><label for="production">Production de chaleur *</label>
+              <select id="production" name="production" required>
+                <option value="">Choisir…</option>
+                <option>Chaudière gaz</option>
+                <option>Chaudière fioul ou bois</option>
+                <option>Réseau de chaleur</option>
+                <option>Pompe à chaleur eau</option>
+                <option>Mixte</option>
+                <option>Je ne sais pas</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="circuits">Nombre de circuits de chauffage</label><input type="number" id="circuits" name="circuits" min="0" step="1" placeholder="4"></div>
+          </div>
+          <div class="form-group">
+            <span class="group-label">Émetteurs</span>
+            <div class="checks">
+              <label class="check"><input type="checkbox" name="emetteurs" value="Radiateurs"> Radiateurs</label>
+              <label class="check"><input type="checkbox" name="emetteurs" value="Planchers chauffants"> Planchers chauffants</label>
+              <label class="check"><input type="checkbox" name="emetteurs" value="Centrales de traitement d'air"> Centrales de traitement d'air</label>
+              <label class="check"><input type="checkbox" name="emetteurs" value="Ventilo-convecteurs"> Ventilo-convecteurs</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>4 · La GTB et l'export</legend>
+          <div class="form-row">
+            <div class="form-group"><label for="gtb">Marque ou superviseur de la GTB *</label><input type="text" id="gtb" name="gtb" required placeholder="Desigo CC, Niagara, PcVue, Sauter…"></div>
+            <div class="form-group"><label for="historiques">Les historiques sont-ils archivés ? *</label>
+              <select id="historiques" name="historiques" required>
+                <option value="">Choisir…</option>
+                <option>Oui</option>
+                <option>Non</option>
+                <option>Je ne sais pas</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="debut">Données disponibles depuis</label><input type="month" id="debut" name="debut"></div>
+            <div class="form-group"><label for="pas">Pas de temps</label>
+              <select id="pas" name="pas">
+                <option>Je ne sais pas</option>
+                <option>5 minutes ou moins</option>
+                <option>10 à 15 minutes</option>
+                <option>1 heure</option>
+                <option>Plus d'une heure</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <span class="group-label">Points disponibles</span>
+            <div class="checks">
+              <label class="check"><input type="checkbox" name="points" value="T extérieure"> T extérieure</label>
+              <label class="check"><input type="checkbox" name="points" value="Départ eau par circuit"> Départ eau par circuit</label>
+              <label class="check"><input type="checkbox" name="points" value="Retour eau par circuit"> Retour eau par circuit</label>
+              <label class="check"><input type="checkbox" name="points" value="Compteurs de chaleur"> Compteurs de chaleur</label>
+              <label class="check"><input type="checkbox" name="points" value="Consigne de départ"> Consigne de départ</label>
+              <label class="check"><input type="checkbox" name="points" value="T et consignes des pièces"> T et consignes des pièces</label>
+              <label class="check"><input type="checkbox" name="points" value="Vannes, pompes"> Vannes, pompes</label>
+              <label class="check"><input type="checkbox" name="points" value="Présence, CO₂"> Présence, CO₂</label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="horaires">Horaires d'occupation</label><input type="text" id="horaires" name="horaires" placeholder="Lun–ven 7 h–19 h, fermé l'été"></div>
+            <div class="form-group"><label for="prix">Prix du kWh chaleur (€ TTC)</label><input type="text" id="prix" name="prix" inputmode="decimal" placeholder="0,10"></div>
+          </div>
+          <div class="form-group"><label for="commentaire">Ce qui vous pose problème</label><textarea id="commentaire" name="commentaire" placeholder="Plaintes de confort, facture en hausse, réglages hérités, décret tertiaire…"></textarea></div>
+
+          <div class="form-group" id="fileGroup" hidden>
+            <label for="fichiers">Votre export (CSV, Excel, zip)</label>
+            <input type="file" id="fichiers" name="fichiers" multiple accept=".csv,.txt,.tsv,.xlsx,.xls,.xlsm,.zip,.gz">
+            <p class="field-help">2 Go au maximum, zip conseillé. Pas encore prêt ? Envoyez le questionnaire seul, nous vous dirons comment nous transmettre l'export.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>5 · Vos données</legend>
+          <label class="check consent"><input type="checkbox" id="consent_diag" name="consent_diag" value="oui" required>
+            <span>* J'accepte que NRJMind utilise les informations de ce questionnaire et les données de l'export <strong>uniquement pour réaliser ce diagnostic</strong>. Les données sont reçues sur le serveur de NRJMind et analysées sans service cloud ni IA en ligne ; elles ne sont ni publiées ni transmises, et sont effacées 3 mois après la remise du rapport, sauf pilote signé.</span>
+          </label>
+          <label class="check consent"><input type="checkbox" id="consent_rd" name="consent_rd" value="oui">
+            <span><em>Facultatif.</em> J'accepte que des séries de mesures de ce bâtiment, dé-identifiées (nom, adresse et libellés remplacés par des codes, dates décalées, localisation réduite à la zone climatique), soient conservées pour améliorer les modèles de TwinOS. Elles ne sont jamais vendues, publiées ni transmises. Je peux retirer cet accord à tout moment par e-mail ; elles sont alors effacées sous 30 jours. En contrepartie, le diagnostic est mis à jour gratuitement dans 12 mois. Refuser ne change rien au diagnostic.</span>
+          </label>
+          <p class="field-help">Merci de n'exporter que des points techniques collectifs. Détails dans notre <a href="confidentialite.html#diagnostic">politique de confidentialité</a>.</p>
+        </fieldset>
+
+        <div class="hp" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button type="submit" class="form-submit" id="submitBtn">
+          Envoyer ma demande
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7H12M7 2L12 7L7 12" stroke-linecap="round"/></svg>
+        </button>
+        <p class="form-note" id="formNote"></p>
+      </form>
+
+      <!-- Étape 2 : dépôt de l'export -->
+      <div class="diag-done" id="diagDone" hidden tabindex="-1">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h3 id="doneTitle">Demande prête</h3>
+        <p id="doneText"></p>
+        <div class="depot" id="depotBlock" hidden>
+          <p><strong>Étape 2 : déposez votre export.</strong> Le lien ci-dessous ouvre un espace de dépôt sécurisé, sans compte à créer. Nommez vos fichiers avec le nom de votre organisation.</p>
+          <a class="btn-primary" id="depotLink" href="#" target="_blank" rel="noopener">Déposer mon export</a>
+        </div>
+        <p class="field-help" id="depotFallback" hidden>Pour l'export, envoyez un lien de partage (WeTransfer, SharePoint, Drive…) à <a href="mailto:hanif@energymind.io">hanif@energymind.io</a>, pas de pièce jointe lourde.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div style="border-top: 1px solid var(--line);">
+  <footer>
+    <div class="footer-left">© 2026 NRJMind · TwinOS · Marseille</div>
+    <div class="footer-right">
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Confidentialité</a>
+      <a href="./#contact">Contact</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // ─── RÉGLAGES ───
+  // ENDPOINT : récepteur NRJMind sur le VPS (tools/recepteur-diagnostic du dépôt TwinOS), qui reçoit questionnaire et fichiers.
+  //   Vide = pas de serveur : le bouton prépare un e-mail prérempli.
+  //   Si le récepteur ne répond pas, la page se replie sur l'e-mail prérempli : aucune demande n'est perdue.
+  // DEPOT_URL : lien de dépôt alternatif (facultatif), proposé après envoi si aucun fichier n'a été joint.
+  const CONFIG = {
+    ENDPOINT: 'https://depot.energymind.io/diagnostic',
+    DEPOT_URL: '',
+    CONTACT: 'hanif@energymind.io',
+    MAX_UPLOAD_MB: 2000
+  };
+
+  const form = document.getElementById('diagForm');
+  const errorBox = document.getElementById('formError');
+  const note = document.getElementById('formNote');
+  if (CONFIG.ENDPOINT) {
+    document.getElementById('fileGroup').hidden = false;
+    note.textContent = 'Vos réponses sont envoyées directement à NRJMind.';
+  } else {
+    note.textContent = 'Le bouton ouvre votre messagerie avec vos réponses préremplies. Rien n\'est enregistré sur ce site.';
+  }
+
+  function values(name) {
+    return [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
+  }
+
+  function summary() {
+    const v = id => (document.getElementById(id).value || '').trim();
+    return [
+      'Demande de diagnostic TwinOS sur export GTB',
+      '',
+      `Nom : ${v('nom')}`,
+      `Organisation : ${v('organisation')}`,
+      `Fonction : ${v('fonction')}`,
+      `Profil : ${v('profil')}`,
+      `E-mail : ${v('email')}`,
+      `Téléphone : ${v('telephone')}`,
+      '',
+      `Usage : ${v('usage')}`,
+      `Commune : ${v('ville')}`,
+      `Surface chauffée : ${v('surface')} m²`,
+      `Nombre de bâtiments : ${v('nb_batiments')}`,
+      '',
+      `Production : ${v('production')}`,
+      `Circuits : ${v('circuits')}`,
+      `Émetteurs : ${values('emetteurs').join(', ')}`,
+      '',
+      `GTB : ${v('gtb')}`,
+      `Historiques archivés : ${v('historiques')}`,
+      `Données depuis : ${v('debut')}`,
+      `Pas de temps : ${v('pas')}`,
+      `Points disponibles : ${values('points').join(', ')}`,
+      `Horaires d'occupation : ${v('horaires')}`,
+      `Prix du kWh chaleur : ${v('prix')}`,
+      '',
+      `Problème : ${v('commentaire')}`,
+      '',
+      'Accord pour le diagnostic : oui',
+      `Accord R&D (facultatif) : ${document.getElementById('consent_rd').checked ? 'oui' : 'non'}`
+    ].join('\n');
+  }
+
+  function validate() {
+    let first = null;
+    form.querySelectorAll('[required]').forEach(el => {
+      const ok = el.type === 'checkbox' ? el.checked : el.value.trim() !== '' && (el.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));
+      el.classList.toggle('invalid', !ok);
+      if (!ok && !first) first = el;
+    });
+    if (first) {
+      errorBox.textContent = first.id === 'consent_diag'
+        ? 'Merci de cocher l\'accord pour le diagnostic : sans lui, nous ne pouvons pas analyser vos données.'
+        : 'Merci de compléter les champs obligatoires signalés.';
+      errorBox.hidden = false;
+      first.focus();
+      return false;
+    }
+    const files = document.getElementById('fichiers').files;
+    const total = [...files].reduce((s, f) => s + f.size, 0) / 2 ** 20;
+    if (CONFIG.ENDPOINT && total > CONFIG.MAX_UPLOAD_MB) {
+      errorBox.textContent = `Les fichiers dépassent ${CONFIG.MAX_UPLOAD_MB} Mo : envoyez la demande sans eux, puis déposez l'export via le lien proposé.`;
+      errorBox.hidden = false;
+      return false;
+    }
+    errorBox.hidden = true;
+    return true;
+  }
+
+  function showDone(sentOnline) {
+    form.hidden = true;
+    const done = document.getElementById('diagDone');
+    done.hidden = false;
+    document.getElementById('doneTitle').textContent = sentOnline ? 'Demande reçue' : 'Dernière étape : envoyez l\'e-mail';
+    document.getElementById('doneText').textContent = sentOnline
+      ? 'Merci. Nous revenons vers vous sous 2 jours ouvrés pour confirmer le démarrage.'
+      : 'Votre messagerie vient de s\'ouvrir avec vos réponses. Envoyez l\'e-mail pour que votre demande nous parvienne. Si rien ne s\'est ouvert, écrivez-nous à ' + CONFIG.CONTACT + '.';
+    if (CONFIG.DEPOT_URL) {
+      document.getElementById('depotLink').href = CONFIG.DEPOT_URL;
+      document.getElementById('depotBlock').hidden = false;
+    } else if (!sentOnline || !document.getElementById('fichiers').files.length) {
+      document.getElementById('depotFallback').hidden = false;
+    }
+    done.focus();
+    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function openMail() {
+    const org = document.getElementById('organisation').value.trim();
+    const subject = `Diagnostic TwinOS · ${org}`;
+    window.location.href = `mailto:${CONFIG.CONTACT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary())}`;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    if (!CONFIG.ENDPOINT) { openMail(); showDone(false); return; }
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.firstChild.textContent = document.getElementById('fichiers').files.length ? 'Envoi des fichiers en cours, gardez la page ouverte… ' : 'Envoi en cours… ';
+    try {
+      const data = new FormData(form);
+      data.set('emetteurs', values('emetteurs').join(', '));
+      data.set('points', values('points').join(', '));
+      data.set('consent_rd', document.getElementById('consent_rd').checked ? 'oui' : 'non');
+      data.set('_subject', `Diagnostic TwinOS · ${document.getElementById('organisation').value.trim()}`);
+      const res = await fetch(CONFIG.ENDPOINT, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+      if (!res.ok) throw new Error(res.status);
+      showDone(true);
+    } catch (err) {
+      // Repli : l'e-mail prérempli garantit que la demande n'est pas perdue.
+      openMail();
+      showDone(false);
+    } finally {
+      btn.disabled = false;
+      btn.firstChild.textContent = 'Envoyer ma demande ';
+    }
+  });
+
+  form.addEventListener('input', (e) => e.target.classList.remove('invalid'));
+</script>
+</body>
+</html>
