@@ -3,372 +3,430 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TwinOS par NRJMind · Jumeau numérique pour le chauffage des bâtiments tertiaires</title>
-<meta name="description" content="TwinOS se branche sur la GTB existante (BACnet/IP, Modbus TCP) en lecture seule, apprend la dynamique thermique de chaque zone et recommande les consignes de chauffage. IA locale, sans cloud. Pilote gratuit cet hiver.">
+<title>TwinOS par NRJMind · Le jumeau numérique de votre bâtiment, branché sur la GTB</title>
+<meta name="description" content="TwinOS lit votre GTB (BACnet/IP, Modbus TCP) sans jamais y écrire, relie chaque capteur à la maquette du bâtiment, compare le réel à la physique, détecte les défauts et chiffre les réglages et les travaux : chauffage, ventilation, froid, eau chaude, électricité. IA locale, sans cloud.">
 <link rel="canonical" href="https://energymind.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://energymind.io/">
-<meta property="og:title" content="TwinOS par NRJMind · Jumeau numérique de chauffage pour bâtiments tertiaires">
-<meta property="og:description" content="Branché sur votre GTB, en lecture seule. Prévisions par zone, recommandations de consignes, suivi des économies IPMVP. IA locale, sans cloud.">
+<meta property="og:title" content="TwinOS par NRJMind · Le jumeau numérique de votre bâtiment, branché sur la GTB">
+<meta property="og:description" content="Lecture seule sur la GTB. Capteurs, maquette 3D, jumeau heure par heure, écart réel / théorie, défauts, réglages et travaux chiffrés en euros et en CO₂. IA locale, sans cloud.">
 <meta property="og:locale" content="fr_FR">
-<meta name="theme-color" content="#080809">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23F5C400'/%3E%3Cpath d='M8 3L13 5.9V10.1L8 13L3 10.1V5.9L8 3Z' fill='none' stroke='%23080809' stroke-width='1.3'/%3E%3Ccircle cx='8' cy='8' r='1.7' fill='%23080809'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0d0e11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='1' y='1' width='34' height='34' rx='10' fill='%231d2026' stroke='%233a3f4a'/%3E%3Crect x='6' y='8' width='10' height='20' rx='2' fill='%23efe3c8'/%3E%3Ccircle cx='21' cy='11' r='2' fill='%23ff7a59'/%3E%3Ccircle cx='25.5' cy='11' r='2' fill='%23f472b6'/%3E%3Ccircle cx='30' cy='11' r='2' fill='%234cc9f0'/%3E%3Ccircle cx='21' cy='18' r='2' fill='%236d8bff'/%3E%3Ccircle cx='25.5' cy='18' r='2' fill='%23fbbf24'/%3E%3Ccircle cx='30' cy='18' r='2' fill='%23a78bfa'/%3E%3Ccircle cx='21' cy='25' r='2' fill='%238bd450'/%3E%3Ccircle cx='25.5' cy='25' r='2' fill='%232dd4bf'/%3E%3Ccircle cx='30' cy='25' r='2' fill='%23efe3c8'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
+<!-- Logo TwinOS (même dessin que dans l'application) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 36 36">
+    <rect x="1" y="1" width="34" height="34" rx="10" fill="#1d2026" stroke="#3a3f4a"/>
+    <rect x="7" y="9" width="9" height="18" rx="2" fill="#efe3c8"/>
+    <circle cx="21" cy="11" r="1.6" fill="#ff7a59"/><circle cx="25" cy="11" r="1.6" fill="#f472b6"/><circle cx="29" cy="11" r="1.6" fill="#4cc9f0"/>
+    <circle cx="21" cy="18" r="1.6" fill="#6d8bff"/><circle cx="25" cy="18" r="1.6" fill="#fbbf24"/><circle cx="29" cy="18" r="1.6" fill="#a78bfa"/>
+    <circle cx="21" cy="25" r="1.6" fill="#8bd450"/><circle cx="25" cy="25" r="1.6" fill="#2dd4bf"/><circle cx="29" cy="25" r="1.6" fill="#efe3c8"/>
+  </symbol>
+</svg>
+
 <!-- ─── NAV ─── -->
-<nav>
-  <a href="#" class="nav-logo" aria-label="NRJMind, accueil">
-    <span class="logo-mark" aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-        <path d="M8 2L14 5.5V10.5L8 14L2 10.5V5.5L8 2Z" stroke="#080809" stroke-width="1.5"/>
-        <circle cx="8" cy="8" r="2" fill="#080809"/>
-      </svg>
-    </span>
-    NRJMind <span class="product">· <b>TwinOS</b></span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#problem">Constat</a></li>
-    <li><a href="#solution">TwinOS</a></li>
-    <li><a href="#how">Fonctionnement</a></li>
-    <li><a href="#pilote">Pilote</a></li>
-    <li><a href="diagnostic.html">Diagnostic gratuit</a></li>
-    <li><a href="#faq">FAQ</a></li>
-  </ul>
-  <a href="#contact" class="nav-cta">Proposer un site pilote</a>
+<nav class="top">
+  <div class="nav-inner">
+    <a href="./" class="brand" aria-label="TwinOS par NRJMind, accueil">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <div>
+        <div class="brand-name">Twin<span>OS</span></div>
+        <div class="brand-sub">par NRJMind</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#fonctions">Fonctions</a></li>
+      <li><a href="#preuves">Preuves</a></li>
+      <li><a href="#pilote">Pilote</a></li>
+      <li><a href="diagnostic.html">Diagnostic gratuit</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#contact" class="btn-primary">Parlons de votre bâtiment</a>
+  </div>
+  <div class="spectre-line"></div>
 </nav>
 
 <main>
 <!-- ─── HERO ─── -->
-<section id="hero">
-  <div class="grid-bg"></div>
-  <div class="hero-deco" aria-hidden="true">
-    <div class="hero-deco-inner">
-      <svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-        <circle cx="210" cy="210" r="200" stroke="rgba(245,196,0,0.1)" stroke-width="1"/>
-        <circle cx="210" cy="210" r="150" stroke="rgba(245,196,0,0.08)" stroke-width="1" stroke-dasharray="4 8"/>
-        <circle cx="210" cy="210" r="100" stroke="rgba(245,196,0,0.12)" stroke-width="1"/>
-        <circle cx="210" cy="210" r="50" stroke="rgba(245,196,0,0.2)" stroke-width="1"/>
-        <circle cx="210" cy="210" r="6" fill="rgba(245,196,0,0.5)"/>
-        <line x1="210" y1="10" x2="210" y2="410" stroke="rgba(245,196,0,0.05)" stroke-width="1"/>
-        <line x1="10" y1="210" x2="410" y2="210" stroke="rgba(245,196,0,0.05)" stroke-width="1"/>
-        <line x1="68" y1="68" x2="352" y2="352" stroke="rgba(245,196,0,0.05)" stroke-width="1"/>
-        <line x1="352" y1="68" x2="68" y2="352" stroke="rgba(245,196,0,0.05)" stroke-width="1"/>
-        <circle cx="210" cy="60" r="3" fill="rgba(245,196,0,0.4)"/>
-        <circle cx="350" cy="140" r="2" fill="rgba(245,196,0,0.3)"/>
-        <circle cx="310" cy="320" r="2.5" fill="rgba(245,196,0,0.35)"/>
-        <circle cx="100" cy="270" r="2" fill="rgba(245,196,0,0.25)"/>
-      </svg>
-    </div>
-  </div>
-
-  <div class="hero-inner">
-    <span class="hero-tag">TwinOS · Jumeau numérique pour bâtiments tertiaires</span>
-    <h1 class="hero-title">
-      Votre GTB mesure.<br>
-      TwinOS vous aide à<br>
-      <span class="accent">mieux chauffer.</span>
-    </h1>
-    <p class="hero-sub">
-      TwinOS se branche sur la GTB en place, en lecture seule. Il apprend comment chaque zone de votre bâtiment réagit, prévoit les températures et recommande les consignes de chauffage qui économisent sans dégrader le confort. L'IA tourne sur site : vos données ne partent pas dans le cloud.
-    </p>
-    <div class="hero-actions">
-      <a href="#pilote" class="btn-primary">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M8 3L13 8L8 13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        Découvrir le pilote gratuit
-      </a>
-      <a href="#how" class="btn-ghost">
-        Voir comment ça marche
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-          <path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        </svg>
-      </a>
-    </div>
-    <div class="hero-stats">
-      <div>
-        <div class="stat-num small">Lecture seule</div>
-        <div class="stat-label">Aucune écriture sur vos automates</div>
+<section class="hero" id="haut">
+  <div class="container hero-grid">
+    <div>
+      <span class="pill-tag"><span class="live-dot"></span>Mode conseil · TwinOS lit la GTB, n'écrit jamais</span>
+      <h1>Le jumeau numérique de votre bâtiment, <span class="spectre-text">branché sur la GTB.</span></h1>
+      <p class="hero-sub">
+        TwinOS relie chaque capteur à la maquette du bâtiment, calcule ce que la physique prévoit, montre où le réel s'en écarte et chiffre les réglages et les travaux qui paient. Chauffage, ventilation, froid, eau chaude, électricité : tout le bâtiment, avec une IA qui reste chez vous.
+      </p>
+      <div class="hero-actions">
+        <a href="#pilote" class="btn-primary">
+          Proposer un site pilote
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="diagnostic.html" class="btn-ghost">Diagnostic gratuit</a>
       </div>
-      <div>
-        <div class="stat-num small">100&nbsp;%&nbsp;sur site</div>
-        <div class="stat-label">IA locale, sans cloud</div>
-      </div>
-      <div>
-        <div class="stat-num small">BACnet/IP</div>
-        <div class="stat-label">Modbus TCP · GTB existante</div>
+      <div class="hero-facts">
+        <div>Lecture seule, aucune écriture</div>
+        <div>BACnet/IP · Modbus TCP</div>
+        <div>IA locale, sans cloud</div>
+        <div>Éprouvé sur 2 bâtiments réels</div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- ─── TICKER ─── -->
-<div class="ticker-wrap" aria-hidden="true">
-  <div class="ticker">
-    <span class="ticker-item">Lecture seule sur la GTB <span class="sep">—</span></span>
-    <span class="ticker-item">Prévision de température par zone <span class="sep">—</span></span>
-    <span class="ticker-item">Recommandations de consignes et de relances <span class="sep">—</span></span>
-    <span class="ticker-item">Suivi des économies selon l'IPMVP <span class="sep">—</span></span>
-    <span class="ticker-item">Export pour la déclaration OPERAT <span class="sep">—</span></span>
-    <span class="ticker-item">Aucune donnée envoyée vers l'extérieur <span class="sep">—</span></span>
-    <span class="ticker-item">Lecture seule sur la GTB <span class="sep">—</span></span>
-    <span class="ticker-item">Prévision de température par zone <span class="sep">—</span></span>
-    <span class="ticker-item">Recommandations de consignes et de relances <span class="sep">—</span></span>
-    <span class="ticker-item">Suivi des économies selon l'IPMVP <span class="sep">—</span></span>
-    <span class="ticker-item">Export pour la déclaration OPERAT <span class="sep">—</span></span>
-    <span class="ticker-item">Aucune donnée envoyée vers l'extérieur <span class="sep">—</span></span>
-  </div>
-</div>
-
-<!-- ─── PROBLEM ─── -->
-<section id="problem">
-  <div class="container">
-    <div class="problem-inner">
-      <div class="reveal">
-        <div class="label">Le constat</div>
-        <blockquote class="problem-quote">
-          « La GTB mesure tout. Personne n'a le temps d'en tirer les bons réglages. »
-        </blockquote>
-      </div>
-      <div class="reveal">
-        <p class="problem-body">
-          Dans la plupart des bâtiments tertiaires, la GTB remonte des centaines de points : températures, vannes, chaudières, horaires. Les consignes, elles, sont réglées une fois puis rarement revues. Les techniciens gèrent les urgences ; l'optimisation fine passe après.
-        </p>
-        <div class="problem-points">
-          <div class="problem-point">
-            <span class="dot"></span>
-            <span>Relances trop tôt, réduits mal calés, consignes identiques d'une zone à l'autre : le bâtiment chauffe selon un planning, pas selon sa réaction réelle.</span>
+    <!-- Maquette de l'interface TwinOS v0.10 (illustration) -->
+    <figure class="reveal" aria-label="Illustration de l'interface de TwinOS">
+      <div class="app" aria-hidden="true">
+        <div class="app-side">
+          <div class="app-logo"><svg><use href="#logo"/></svg><span class="n">Twin<span>OS</span></span></div>
+          <div class="app-sec on"><i>1</i>Bâtiment réel</div>
+          <div class="app-item"><i>◎</i>Vue d'ensemble</div>
+          <div class="app-item"><i>◉︎</i>Données des capteurs</div>
+          <div class="app-item"><i>◫︎</i>Bâtiment dans l'espace</div>
+          <div class="app-item on"><i>▦︎</i>Jumeau en direct</div>
+          <div class="app-sec"><i>2</i>Théorie et écarts</div>
+          <div class="app-item"><i>≈</i>Physique théorique</div>
+          <div class="app-item"><i>≠</i>Écart réel / théorie</div>
+          <div class="app-sec"><i>3</i>IA et optimisation</div>
+          <div class="app-item"><i>⚠︎</i>Défauts détectés</div>
+          <div class="app-item"><i>◆︎</i>Optimiser</div>
+          <div class="app-item"><i>€</i>Coût et CO₂</div>
+          <div class="app-item"><i>✦︎</i>Assistant IA</div>
+          <div class="app-mode"><b>Mode conseil</b>TwinOS lit la GTB, n'écrit jamais.</div>
+        </div>
+        <div class="app-main">
+          <div class="app-head">
+            <div class="app-bld">
+              <span class="live-dot"></span>
+              <div><b>Bâtiment tertiaire — réel, mesuré</b><small>GTB BACnet/IP · 714 capteurs · météo du site</small></div>
+            </div>
+            <span class="app-badge">Passerelle OK</span>
           </div>
-          <div class="problem-point">
-            <span class="dot"></span>
-            <span>Le décret tertiaire impose de réduire la consommation (−40&nbsp;% en 2030 par rapport à l'année de référence) et le décret BACS généralise la GTB. Il faut désormais en tirer des économies démontrables.</span>
-          </div>
-          <div class="problem-point">
-            <span class="dot"></span>
-            <span>Exploitants et gestionnaires doivent prouver les économies, pas seulement les annoncer. Sans référence de consommation solide, chaque résultat se discute.</span>
+          <div class="app-body">
+            <div class="app-tabs"><span class="on">Heure par heure</span><span>Énergie sur l'année</span></div>
+            <div class="app-kpis">
+              <div class="app-kpi" style="--fam:var(--interieur)"><small>T intérieure</small><b>21,4 <small>°C</small></b></div>
+              <div class="app-kpi" style="--fam:var(--exterieur)"><small>T extérieure</small><b>6,8 <small>°C</small></b></div>
+              <div class="app-kpi" style="--fam:var(--chauffage)"><small>Chauffage</small><b>142 <small>kW</small></b></div>
+              <div class="app-kpi" style="--fam:var(--ventilation)"><small>Soufflage</small><b>19,2 <small>°C</small></b></div>
+            </div>
+            <div class="app-row">
+              <div class="app-card" style="--fam:var(--interieur)">
+                <div class="app-card-title">Mesuré face au jumeau</div>
+                <svg viewBox="0 0 300 116" width="100%" height="118" preserveAspectRatio="none">
+                  <g stroke="#292d35" stroke-width="1"><line x1="0" y1="20" x2="300" y2="20"/><line x1="0" y1="50" x2="300" y2="50"/><line x1="0" y1="80" x2="300" y2="80"/><line x1="0" y1="110" x2="300" y2="110"/></g>
+                  <g fill="#ff7a59" opacity=".28"><rect x="30" y="74" width="10" height="36" rx="2"/><rect x="42" y="66" width="10" height="44" rx="2"/><rect x="54" y="82" width="10" height="28" rx="2"/><rect x="66" y="92" width="10" height="18" rx="2"/><rect x="180" y="70" width="10" height="40" rx="2"/><rect x="192" y="62" width="10" height="48" rx="2"/><rect x="204" y="80" width="10" height="30" rx="2"/><rect x="216" y="90" width="10" height="20" rx="2"/></g>
+                  <path d="M0 92 C 25 96, 45 94, 70 86 S 110 70, 140 74 S 170 92, 200 90 S 245 72, 270 74 S 290 82, 300 84" fill="none" stroke="#8bd450" stroke-width="1.6"/>
+                  <path d="M0 58 C 20 60, 30 60, 45 44 S 80 34, 110 36 S 130 50, 155 56 S 180 58, 195 44 S 230 33, 260 35 S 285 48, 300 54" fill="none" stroke="#a78bfa" stroke-width="2"/>
+                  <path d="M0 55 C 20 57, 30 58, 45 41 S 80 32, 110 34 S 130 47, 155 53 S 180 55, 195 41 S 230 31, 260 33 S 285 45, 300 51" fill="none" stroke="#efe3c8" stroke-width="1.4" stroke-dasharray="4 3" opacity=".75"/>
+                </svg>
+                <div class="app-legend">
+                  <span style="--fam:#a78bfa">Zone, mesurée</span><span class="dash" style="--fam:#efe3c8">Jumeau</span><span style="--fam:#8bd450">Extérieur</span><span style="--fam:#ff7a59">Chauffage</span>
+                </div>
+              </div>
+              <div class="app-card" style="--fam:var(--electricite)">
+                <div class="app-card-title">Défauts détectés</div>
+                <div class="app-fault" style="--fam:var(--chauffage)"><i></i><div>Chaud et froid en même temps<small>Soufflage sous la consigne, réchauffé</small></div></div>
+                <div class="app-fault" style="--fam:var(--ventilation)"><i></i><div>Sonde d'air mélangé suspecte<small>Plus chaude que le soufflage</small></div></div>
+                <div class="app-fault" style="--fam:var(--compteurs)"><i></i><div>Compteur de chaleur à débit fixe<small>Ne suit pas la demande</small></div></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+      <figcaption class="app-caption">Illustration de l'interface TwinOS v0.10</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ─── FAMILLES ─── -->
+<div class="families">
+  <div class="container families-inner">
+    <p>Tous les métiers du bâtiment, une couleur chacun, partout dans TwinOS : courbes, plans, maquette 3D.</p>
+    <span class="fam-chip" style="--fam:var(--chauffage)">Chauffage</span>
+    <span class="fam-chip" style="--fam:var(--ecs)">Eau chaude sanitaire</span>
+    <span class="fam-chip" style="--fam:var(--ventilation)">Ventilation</span>
+    <span class="fam-chip" style="--fam:var(--froid)">Froid</span>
+    <span class="fam-chip" style="--fam:var(--electricite)">Électricité</span>
+    <span class="fam-chip" style="--fam:var(--interieur)">Ambiance intérieure</span>
+    <span class="fam-chip" style="--fam:var(--exterieur)">Climat extérieur</span>
+    <span class="fam-chip" style="--fam:var(--compteurs)">Compteurs généraux</span>
+  </div>
+</div>
+
+<!-- ─── CONSTAT ─── -->
+<section id="constat" class="band">
+  <div class="container problem-grid">
+    <div class="reveal">
+      <div class="eyebrow" style="--fam:var(--chauffage)">Le constat</div>
+      <p class="problem-quote">« La GTB mesure tout. <em>Personne n'a le temps d'en tirer les bons réglages.</em> »</p>
+      <p>Dans la plupart des bâtiments tertiaires, la GTB remonte des centaines de points. Les réglages, eux, sont faits une fois puis rarement revus : les techniciens gèrent les urgences, l'optimisation fine passe après.</p>
+    </div>
+    <div class="problem-list">
+      <div class="problem-item reveal" style="--fam:var(--chauffage)"><i>♨︎</i><p>Relances trop tôt, réduits mal calés, loi d'eau jamais revue, chaud et froid qui se croisent : le bâtiment suit un planning, pas sa réaction réelle.</p></div>
+      <div class="problem-item reveal" style="--fam:var(--electricite)"><i>§</i><p>Le décret tertiaire impose −40&nbsp;% de consommation en 2030 et le décret BACS généralise la GTB. Il faut maintenant en tirer des économies démontrables.</p></div>
+      <div class="problem-item reveal" style="--fam:var(--compteurs)"><i>€</i><p>Exploitants et gestionnaires doivent prouver les économies, pas seulement les annoncer. Sans référence solide, chaque résultat se discute.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ─── SOLUTION ─── -->
-<section id="solution">
+<!-- ─── PARCOURS ─── -->
+<section id="parcours">
   <div class="container">
-    <div class="solution-header reveal">
-      <div class="label">TwinOS</div>
-      <h2>Un jumeau numérique thermique, branché sur votre GTB</h2>
+    <div class="section-head reveal">
+      <div class="eyebrow">Le parcours TwinOS</div>
+      <h2>Du capteur à la décision, en cinq étapes</h2>
+      <p>Le même chemin que le menu de l'application : on part de ce que mesure le bâtiment, on finit par ce qu'il faut changer, et combien ça rapporte.</p>
     </div>
-    <div class="pillars">
+    <ol class="journey">
+      <li class="jstep reveal" style="--fam:var(--compteurs)">
+        <div class="jstep-num">◉︎<small>01</small></div>
+        <h3>Le réel</h3>
+        <p class="q">Que mesurent mes capteurs ?</p>
+        <p>Tous les points de la GTB, rangés par famille et placés sur la maquette 3D et les plans d'étage.</p>
+      </li>
+      <li class="jstep reveal" style="--fam:var(--chauffage)">
+        <div class="jstep-num">▦︎<small>02</small></div>
+        <h3>Le jumeau</h3>
+        <p class="q">Comment tourne mon bâtiment ?</p>
+        <p>Un jumeau calé sur vos mesures, équipement par équipement, puis jugé sur une période qu'il n'a jamais vue.</p>
+      </li>
+      <li class="jstep reveal" style="--fam:var(--interieur)">
+        <div class="jstep-num">≈<small>03</small></div>
+        <h3>La théorie</h3>
+        <p class="q">Que devrait-il consommer ?</p>
+        <p>Le calcul physique à partir de l'enveloppe, de l'installation en place et de la météo du site.</p>
+      </li>
+      <li class="jstep reveal" style="--fam:var(--ventilation)">
+        <div class="jstep-num">≠<small>04</small></div>
+        <h3>L'écart</h3>
+        <p class="q">Où le réel décroche-t-il ?</p>
+        <p>Écarts réel / théorie et défauts détectés : vannes, sondes, compteurs, régulation. On sait où chercher.</p>
+      </li>
+      <li class="jstep reveal" style="--fam:var(--electricite)">
+        <div class="jstep-num">◆︎<small>05</small></div>
+        <h3>Optimiser</h3>
+        <p class="q">Que changer, pour combien ?</p>
+        <p>Réglages et travaux chiffrés en euros et en CO₂, puis économies mesurées selon l'IPMVP.</p>
+      </li>
+    </ol>
+  </div>
+</section>
 
-      <div class="pillar reveal">
-        <div class="pillar-num">01 / 03</div>
-        <svg class="pillar-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path d="M8 36V18L22 8L36 18V36Z" stroke-linejoin="round"/>
-          <path d="M14 28 L19 24 L24 27 L30 21" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="30" cy="21" r="2.2" fill="currentColor" stroke="none"/>
-        </svg>
-        <h3>Il apprend votre<br>bâtiment, zone par zone</h3>
-        <p>À partir de vos propres mesures, TwinOS calibre un modèle thermique de chaque zone et prévoit les températures des heures à venir. Chaque modèle est comparé à une prévision naïve : s'il ne fait pas mieux, il n'est pas utilisé, et TwinOS vous le dit.</p>
-      </div>
+<!-- ─── FONCTIONS ─── -->
+<section id="fonctions" class="band">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Dans TwinOS</div>
+      <h2>Tout le bâtiment, sur un seul écran</h2>
+      <p>Chaque fonction ci-dessous existe déjà dans l'application, rangée dans les quatre rubriques de son menu.</p>
+    </div>
+    <div class="features">
+      <article class="card feature reveal" style="--fam:var(--compteurs)">
+        <div class="feature-top"><span class="feature-icon">◉︎</span><span class="where">1 · Bâtiment réel</span></div>
+        <h3>Données des capteurs</h3>
+        <p>Chaque point GTB décrit selon Brick et Haystack, rangé dans sa famille, avec la qualité de sa donnée. Export Excel en un clic.</p>
+      </article>
+      <article class="card feature reveal" style="--fam:var(--ventilation)">
+        <div class="feature-top"><span class="feature-icon">◫︎</span><span class="where">1 · Bâtiment réel</span></div>
+        <h3>Maquette 3D et plans</h3>
+        <p>Plans IFC ou DXF importés, capteurs et équipements placés dans l'espace, étage par étage. Un calque d'encombrement pour la maintenance.</p>
+      </article>
+      <article class="card feature reveal" style="--fam:var(--chauffage)">
+        <div class="feature-top"><span class="feature-icon">▦︎</span><span class="where">1 · Bâtiment réel</span></div>
+        <h3>Jumeau en direct</h3>
+        <p>Le fonctionnement heure par heure et l'énergie sur l'année. Chaque équipement a son jumeau, calé sur ses propres mesures : production, CTA, batteries, ECS, rooftops.</p>
+      </article>
+      <article class="card feature reveal" style="--fam:var(--interieur)">
+        <div class="feature-top"><span class="feature-icon">≠</span><span class="where">2 · Théorie et écarts</span></div>
+        <h3>Physique théorique et écart</h3>
+        <p>Ce que la physique prévoit, face à ce que les compteurs mesurent. L'écart dit où chercher avant de dépenser un euro.</p>
+      </article>
+      <article class="card feature reveal" style="--fam:var(--electricite)">
+        <div class="feature-top"><span class="feature-icon">⚠︎</span><span class="where">3 · IA et optimisation</span></div>
+        <h3>Défauts détectés</h3>
+        <p>Règles métier, résidus physiques et détection d'anomalies : vannes bloquées, sondes suspectes, chauffage par temps doux. Alertes par e-mail ou webhook.</p>
+      </article>
+      <article class="card feature reveal" style="--fam:var(--froid)">
+        <div class="feature-top"><span class="feature-icon">◆︎</span><span class="where">3 · IA et optimisation</span></div>
+        <h3>Optimiser</h3>
+        <p>Consignes, relances, réduits, loi d'eau, débits d'air, et les travaux qui valent la peine. Un superviseur de sécurité indépendant écarte tout ce qui dégraderait le confort ou l'air.</p>
+      </article>
+      <article class="card feature reveal" style="--fam:var(--exterieur)">
+        <div class="feature-top"><span class="feature-icon">€</span><span class="where">3 · IA et optimisation</span></div>
+        <h3>Impact : coût et CO₂</h3>
+        <p>Chaque recommandation traduite en euros et en CO₂. Économies mesurées selon l'IPMVP, export prêt pour la déclaration OPERAT.</p>
+      </article>
+      <article class="card feature reveal" style="--fam:var(--ecs)">
+        <div class="feature-top"><span class="feature-icon">✦︎</span><span class="where">3 · IA et optimisation</span></div>
+        <h3>Assistant IA, sur site</h3>
+        <p>« Pourquoi la zone nord est-elle froide le lundi matin ? » Le modèle de langage tourne chez vous (Ollama), répond à partir des mesures et cite ses sources.</p>
+      </article>
+      <article class="card feature reveal" style="--fam:var(--divers)">
+        <div class="feature-top"><span class="feature-icon">◈︎</span><span class="where">4 · Données</span></div>
+        <h3>Parc de bâtiments</h3>
+        <p>Plusieurs sites, une même lecture : comparer, prioriser les actions, suivre la qualité de l'air intérieur et les décisions prises.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-      <div class="pillar reveal">
-        <div class="pillar-num">02 / 03</div>
-        <svg class="pillar-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <circle cx="22" cy="22" r="14"/>
-          <path d="M22 12V22L29 26" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M36 10L40 6 M8 10L4 6" stroke-linecap="round" opacity="0.5"/>
-        </svg>
-        <h3>Il recommande,<br>vos équipes décident</h3>
-        <p>Consignes, heures de relance, réduits de nuit et de week-end : TwinOS propose des réglages chiffrés et explique pourquoi. Un superviseur de sécurité indépendant écarte toute proposition qui dégraderait le confort ou la qualité d'air. Rien n'est appliqué sans votre technicien.</p>
-      </div>
-
-      <div class="pillar reveal">
-        <div class="pillar-num">03 / 03</div>
-        <svg class="pillar-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <rect x="8" y="10" width="28" height="20" rx="3"/>
-          <path d="M14 34 L30 34" stroke-linecap="round"/>
-          <path d="M22 30 L22 34" stroke-linecap="round"/>
-          <path d="M14 18 L20 18 M14 22 L26 22" stroke-linecap="round"/>
-          <circle cx="32" cy="14" r="4" fill="currentColor" stroke="none" opacity="0.6"/>
-        </svg>
-        <h3>Un assistant IA<br>qui reste sur site</h3>
-        <p>Posez vos questions en français : « Pourquoi la zone nord est-elle froide le lundi matin ? » L'assistant, un modèle de langage local (Ollama), répond à partir des mesures du bâtiment et cite ses sources. Aucune donnée ne part vers un service cloud.</p>
-      </div>
-
+<!-- ─── PREUVES ─── -->
+<section id="preuves">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="--fam:var(--exterieur)">Preuves</div>
+      <h2>Déjà éprouvé sur deux bâtiments réels</h2>
+      <p>Avant le vôtre, TwinOS s'est mesuré à deux bâtiments tertiaires instrumentés dont les données sont publiques. Les chiffres ci-dessous viennent de leurs mesures, pas d'une simulation.</p>
+    </div>
+    <div class="proof-grid">
+      <article class="card proof reveal">
+        <div class="proof-head">
+          <span class="ico">⌂︎</span>
+          <div><b>LBNL Building 59 · Berkeley</b><small>Bureaux, 2 × 2 325 m² · 4 rooftops, 50 boîtes de réchauffage, PAC</small></div>
+          <span class="live-dot" title="Bâtiment réel, mesuré"></span>
+        </div>
+        <div class="proof-body">
+          <div class="proof-stats">
+            <div><b>−0,4&nbsp;%</b><small>écart jumeau / mesure, électricité CVC 2019</small></div>
+            <div><b>−3,5&nbsp;%</b><small>écart sur le froid, après calage</small></div>
+            <div><b>8&nbsp;760&nbsp;h</b><small>une année heure par heure, météo du site</small></div>
+          </div>
+          <ul>
+            <li style="--fam:var(--electricite)">Électricité de ventilation et de climatisation : 252&nbsp;MWh dans le jumeau pour 253&nbsp;MWh mesurés.</li>
+            <li style="--fam:var(--chauffage)">Diagnostic retrouvé dans les mesures : air soufflé sous la consigne puis réchauffé, donc chaud et froid en même temps, installation en marche 24&nbsp;h/24.</li>
+            <li style="--fam:var(--ventilation)">Défauts réels repérés : sonde d'air mélangé d'un rooftop incohérente, compteur de chaleur sur boucle à débit fixe qui ne suit pas la demande.</li>
+          </ul>
+          <p class="src">Données ouvertes du Lawrence Berkeley National Laboratory, année 2019.</p>
+        </div>
+      </article>
+      <article class="card proof reveal">
+        <div class="proof-head">
+          <span class="ico">⌂︎</span>
+          <div><b>AAU Built Environment · Aalborg</b><small>Bâtiment universitaire · GTB Schneider EcoStruxure</small></div>
+          <span class="live-dot" title="Bâtiment réel, mesuré"></span>
+        </div>
+        <div class="proof-body">
+          <div class="proof-stats">
+            <div><b>714</b><small>capteurs GTB lus et classés par famille</small></div>
+            <div><b>36</b><small>équipements, chacun avec son jumeau</small></div>
+            <div><b>3&nbsp;ans</b><small>de mesures, de 2022 à 2024</small></div>
+          </div>
+          <ul>
+            <li style="--fam:var(--compteurs)">Capteurs reliés à la maquette IFC du bâtiment : on clique un équipement en 3D, on voit ses courbes.</li>
+            <li style="--fam:var(--chauffage)">Jumeau calé et testé pour chaque équipement : chauffage, batteries, eau chaude, rideau d'air, tableaux électriques.</li>
+            <li style="--fam:var(--exterieur)">Écart réel / théorie, défauts détectés, impact en coût et en CO₂, relecture de l'historique.</li>
+          </ul>
+          <p class="src">Données ouvertes d'Aalborg University (Zenodo).</p>
+        </div>
+      </article>
+    </div>
+    <div class="honesty reveal">
+      <strong>En toute transparence :</strong> ces deux bâtiments sont des jeux de données publics. TwinOS les a lus, modélisés et diagnostiqués, mais n'a encore jamais été branché sur l'automate d'un client : c'est l'objet du pilote. Et nous n'annonçons aucun pourcentage d'économie avant de l'avoir mesuré chez vous.
     </div>
   </div>
 </section>
 
 <!-- ─── INTÉGRATION ─── -->
-<section id="gmao">
-  <div class="container">
-    <div class="gmao-inner">
-      <div class="gmao-visual reveal">
-        <div class="label">Intégration</div>
-        <h2 style="margin-bottom: 28px;">On se branche.<br>On ne remplace pas.</h2>
-        <div class="gmao-diagram">
-          <div class="diag-row">
-            <span class="diag-badge gmao-tag">GTB</span>
-            <span style="flex:1; color: var(--text-dim);">Automates et régulateurs en place (BACnet/IP, Modbus TCP)</span>
-          </div>
-          <div class="diag-row">
-            <span class="diag-arrow">↳</span>
-            <span class="diag-badge gmao-tag">Passerelle</span>
-            <span style="flex:1; color: var(--text-dim);">Lecture seule, tampon local en cas de coupure réseau</span>
-          </div>
-          <div class="diag-row" style="border-bottom: 1px solid var(--gold-border); margin: 8px 0; padding: 0;"></div>
-          <div class="diag-row">
-            <span class="diag-arrow">↳</span>
-            <span class="diag-badge em-tag">TwinOS</span>
-            <span style="flex:1; color: var(--text-muted);">Jumeau, prévisions, recommandations, suivi des économies</span>
-          </div>
-          <div class="diag-row">
-            <span class="diag-arrow">↳</span>
-            <span class="diag-badge gmao-tag">Vos équipes</span>
-            <span style="flex:1; color: var(--text-dim);">Valident et appliquent les réglages dans la GTB</span>
-          </div>
-        </div>
-      </div>
-      <div class="gmao-content reveal">
-        <p>
-          Votre GTB reste la référence : TwinOS ne remplace ni les automates, ni la supervision, ni le contrat d'exploitation. Il lit les points existants et ajoute ce qui manque souvent : une compréhension fine du comportement thermique, et une mesure rigoureuse des résultats.
-        </p>
-        <p>
-          Pas de travaux, pas de migration, pas d'écriture sur vos équipements pendant le pilote.
-        </p>
-        <div class="gmao-points">
-          <div class="gmao-point">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8L6.5 11.5L13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Lecture BACnet/IP et Modbus TCP, sans toucher à la régulation
-          </div>
-          <div class="gmao-point">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8L6.5 11.5L13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Points GTB décrits selon les standards Brick et Haystack
-          </div>
-          <div class="gmao-point">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8L6.5 11.5L13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Alertes par e-mail ou webhook vers vos outils
-          </div>
-          <div class="gmao-point">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8L6.5 11.5L13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Rapport d'économies IPMVP et export OPERAT
-          </div>
-        </div>
-      </div>
+<section id="integration" class="band">
+  <div class="container integ-grid">
+    <div class="flow reveal" aria-label="Schéma d'intégration">
+      <div class="flow-node"><span class="tag">GTB</span><span>Automates et régulateurs en place, quelle que soit la marque</span></div>
+      <div class="flow-link" style="--from:var(--ink-600);--to:var(--compteurs)"><em>BACnet/IP · Modbus TCP · lecture seule</em></div>
+      <div class="flow-node"><span class="tag">Passerelle</span><span>Sur votre réseau, avec tampon local : aucune mesure perdue en cas de coupure</span></div>
+      <div class="flow-link" style="--from:var(--compteurs);--to:var(--accent)"></div>
+      <div class="flow-node twinos"><span class="tag">TwinOS</span><span>Capteurs, maquette, jumeau, théorie, défauts, optimisation, M&amp;V</span></div>
+      <div class="flow-link" style="--from:var(--accent);--to:var(--exterieur)"><em>recommandations expliquées</em></div>
+      <div class="flow-node"><span class="tag">Vos équipes</span><span>Valident et appliquent les réglages dans la GTB, si elles le souhaitent</span></div>
     </div>
-  </div>
-</section>
-
-<!-- ─── HOW IT WORKS ─── -->
-<section id="how">
-  <div class="container">
-    <div class="how-header solution-header reveal">
-      <div class="label">Méthode</div>
-      <h2>Comment ça fonctionne</h2>
-    </div>
-
-    <div class="pipeline">
-
-      <div class="step reveal">
-        <div class="step-num-wrap"><span class="step-num">01</span></div>
-        <h4>Connexion</h4>
-        <p>Un petit serveur installé sur le réseau du site lit les points utiles de la GTB : températures, consignes, vannes, compteurs de chauffage.</p>
-      </div>
-
-      <div class="step reveal">
-        <div class="step-num-wrap"><span class="step-num">02</span></div>
-        <h4>Apprentissage</h4>
-        <p>TwinOS calibre le modèle thermique de chaque zone sur vos données réelles, avec la météo locale, et vérifie la qualité de ses prévisions.</p>
-      </div>
-
-      <div class="step reveal">
-        <div class="step-num-wrap"><span class="step-num">03</span></div>
-        <h4>Recommandations</h4>
-        <p>Il propose des réglages de chauffage expliqués et contrôlés par le superviseur de sécurité. Votre technicien choisit ce qu'il applique.</p>
-      </div>
-
-      <div class="step reveal">
-        <div class="step-num-wrap"><span class="step-num">04</span></div>
-        <h4>Mesure</h4>
-        <p>Les économies sont calculées contre une référence de consommation corrigée du climat, selon le protocole international IPMVP.</p>
-      </div>
-
+    <div class="integ-text reveal">
+      <div class="eyebrow" style="--fam:var(--compteurs)">Intégration</div>
+      <h2 style="margin-bottom:20px">On se branche.<br>On ne remplace pas.</h2>
+      <p>Votre GTB reste la référence : TwinOS ne remplace ni les automates, ni la supervision, ni le contrat d'exploitation. Il lit les points existants et ajoute ce qui manque souvent : une compréhension fine du bâtiment, et une mesure rigoureuse des résultats.</p>
+      <p>Pas de travaux, pas de migration, aucune écriture sur vos équipements.</p>
+      <ul class="ticks">
+        <li>Points GTB décrits selon les standards Brick et Haystack</li>
+        <li>Plans IFC et DXF importés, maquette 3D reliée aux capteurs</li>
+        <li>Comptes, rôles et données isolées par client</li>
+        <li>Alertes par e-mail ou webhook vers vos outils</li>
+        <li>Rapport d'économies IPMVP et export OPERAT</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- ─── POUR QUI ─── -->
-<section id="audiences">
+<section id="pour-qui">
   <div class="container">
     <div class="section-head reveal">
-      <div class="label">Pour qui</div>
-      <h2>Pour ceux qui chauffent des bâtiments de 1&nbsp;000 à 10&nbsp;000&nbsp;m²</h2>
+      <div class="eyebrow">Pour qui</div>
+      <h2>Pour ceux qui exploitent des bâtiments tertiaires de 1&nbsp;000 à 10&nbsp;000&nbsp;m²</h2>
     </div>
-    <div class="audience-grid">
-      <div class="audience reveal">
+    <div class="audiences">
+      <div class="card audience reveal" style="--fam:var(--froid)">
         <span class="tag">Exploitants · Mainteneurs</span>
         <h3>Exploitants et mainteneurs CVC / GTB</h3>
-        <p>Un outil d'aide au réglage pour vos techniciens, et des économies chiffrées selon l'IPMVP à présenter à vos clients.</p>
+        <p>Un outil d'aide au réglage pour vos techniciens, des défauts repérés avant la plainte, et des économies chiffrées selon l'IPMVP à présenter à vos clients.</p>
       </div>
-      <div class="audience reveal">
+      <div class="card audience reveal" style="--fam:var(--ecs)">
         <span class="tag">Santé · Médico-social</span>
         <h3>Cliniques et EHPAD</h3>
-        <p>Le confort des patients et des résidents passe en premier : TwinOS écarte toute recommandation qui le dégraderait.</p>
+        <p>Le confort des patients et des résidents passe en premier : le superviseur de sécurité écarte toute recommandation qui le dégraderait.</p>
       </div>
-      <div class="audience reveal">
+      <div class="card audience reveal" style="--fam:var(--interieur)">
         <span class="tag">Enseignement</span>
         <h3>Écoles et établissements de formation</h3>
-        <p>Des bâtiments vides le soir, le week-end et pendant les vacances : des relances et des réduits calés sur l'occupation réelle.</p>
+        <p>Des bâtiments vides le soir, le week-end et pendant les vacances : des relances et des réduits calés sur l'occupation réelle, et une qualité d'air suivie.</p>
       </div>
-      <div class="audience reveal">
+      <div class="card audience reveal" style="--fam:var(--exterieur)">
         <span class="tag">Secteur public</span>
         <h3>Collectivités et acheteurs publics</h3>
-        <p>Un pilote sans frais ni engagement d'achat, compatible avec une démarche de sourcing (art. R2111-1 du Code de la commande publique).</p>
+        <p>Un pilote sans frais de logiciel ni engagement d'achat, compatible avec une démarche de sourcing (art. R2111-1 du Code de la commande publique).</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ─── PILOTE ─── -->
-<section id="pilote">
+<section id="pilote" class="band">
   <div class="container">
     <div class="section-head reveal">
-      <div class="label">Pilote gratuit</div>
-      <h2>Nous cherchons nos premiers sites pilotes pour cet hiver</h2>
-      <p>Un pilote sur une saison de chauffe, en mode conseil : TwinOS propose, votre équipe décide, et nous mesurons ensemble l'avant/après.</p>
+      <div class="eyebrow" style="--fam:var(--accent)">Pilote · logiciel offert</div>
+      <h2>Nous cherchons nos premiers sites pilotes</h2>
+      <p>Un pilote sur une saison, en mode conseil : TwinOS propose, votre équipe décide, et nous mesurons ensemble l'avant / après.</p>
     </div>
     <div class="pilot-grid">
-      <div class="pilot-card give reveal">
-        <h3>Ce que nous apportons</h3>
+      <div class="card pilot-card give reveal">
+        <h3><i>→</i>Ce que nous apportons</h3>
         <ul class="check-list">
-          <li>L'installation et le paramétrage de TwinOS sur votre site, sans frais</li>
-          <li>Des recommandations de réglage du chauffage, expliquées zone par zone</li>
+          <li>Le logiciel TwinOS, son installation et son paramétrage, sans frais pendant le pilote</li>
+          <li>La maquette du bâtiment reliée à vos capteurs, et un jumeau calé sur vos mesures</li>
+          <li>Des recommandations de réglage expliquées, et les défauts détectés en chemin</li>
           <li>Un rapport de mesure des économies selon l'IPMVP en fin de pilote</li>
           <li>Aucun engagement d'achat à l'issue du pilote</li>
         </ul>
       </div>
-      <div class="pilot-card reveal">
-        <h3>Ce dont nous avons besoin</h3>
+      <div class="card pilot-card reveal">
+        <h3><i>←</i>Ce dont nous avons besoin</h3>
         <ul class="check-list">
-          <li>Un bâtiment tertiaire chauffé de 1&nbsp;000 à 10&nbsp;000&nbsp;m²</li>
+          <li>Un bâtiment tertiaire de 1&nbsp;000 à 10&nbsp;000&nbsp;m²</li>
           <li>Une GTB accessible en BACnet/IP ou Modbus TCP</li>
-          <li>Une consommation de chauffage mesurée (compteur ou sous-comptage)</li>
+          <li>Une consommation mesurée (compteur ou sous-comptage)</li>
           <li>Un interlocuteur technique, et votre retour franc sur l'outil</li>
+          <li>Le matériel s'il n'est pas déjà en place (serveur sur site, passerelle, compteur), à votre charge et chiffré avant le démarrage</li>
         </ul>
       </div>
     </div>
-    <div class="pilot-card give diag-cta reveal">
+    <div class="card diag-cta reveal">
       <p><strong>Pas prêt pour un pilote ? Commencez par un diagnostic gratuit.</strong> Envoyez un export de votre GTB (une saison de chauffe, en CSV ou Excel) : en 2 semaines, vous recevez la chauffe à vide, la loi d'eau réelle de chaque circuit et le gisement chiffré, sans travaux.</p>
-      <a href="diagnostic.html" class="btn-primary">Demander mon diagnostic</a>
-    </div>
-    <div class="honesty reveal">
-      <strong>En toute transparence :</strong> TwinOS est en phase pilote. La méthode a été éprouvée en simulation et sur les données publiques d'un bâtiment universitaire, pas encore chez un client. C'est pourquoi nous n'annonçons aucun pourcentage d'économie : nous le mesurerons avec vous, sur votre bâtiment.
+      <a href="diagnostic.html" class="btn-primary">
+        Demander mon diagnostic
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </div>
   </div>
 </section>
@@ -377,29 +435,41 @@
 <section id="faq">
   <div class="container">
     <div class="section-head reveal">
-      <div class="label">Questions fréquentes</div>
+      <div class="eyebrow">Questions fréquentes</div>
       <h2>Ce qu'on nous demande le plus</h2>
     </div>
     <div class="faq-list reveal">
       <details>
         <summary>TwinOS peut-il modifier les réglages de ma GTB ?</summary>
-        <p>Non. Pendant le pilote, TwinOS fonctionne en lecture seule : il ne peut physiquement rien écrire sur vos automates. Il propose des réglages ; c'est votre technicien qui les applique, s'il le souhaite.</p>
+        <p>Non. TwinOS fonctionne en mode conseil : il lit la GTB et ne peut rien écrire sur vos automates, c'est verrouillé dans le code. Il propose des réglages ; c'est votre technicien qui les applique, s'il le souhaite.</p>
+      </details>
+      <details>
+        <summary>TwinOS ne s'occupe-t-il que du chauffage ?</summary>
+        <p>Non. TwinOS lit tous les points de la GTB et les range en familles : chauffage, eau chaude sanitaire, ventilation, froid, électricité, ambiance intérieure, climat extérieur, compteurs. Le jumeau, les défauts et l'optimisation couvrent l'installation en place, équipement par équipement.</p>
       </details>
       <details>
         <summary>Où vont mes données ?</summary>
-        <p>Nulle part. TwinOS et son assistant IA tournent sur un serveur installé sur votre site. Aucune mesure n'est envoyée vers un service cloud, ce qui simplifie aussi la validation par votre DSI.</p>
+        <p>Nulle part. TwinOS installé et son assistant IA tournent sur un serveur chez vous ; aucune mesure n'est envoyée vers un service cloud, ce qui simplifie aussi la validation par votre DSI. Seul le diagnostic sur export, que vous choisissez d'envoyer, est analysé chez NRJMind.</p>
       </details>
       <details>
         <summary>Ma GTB est d'une autre marque, est-ce compatible ?</summary>
         <p>TwinOS lit les protocoles standards BACnet/IP et Modbus TCP, que proposent la plupart des GTB récentes, quelle que soit la marque. Si votre installation utilise autre chose, parlons-en : nous regarderons ensemble ce qui est faisable.</p>
       </details>
       <details>
+        <summary>Faut-il une maquette ou des plans du bâtiment ?</summary>
+        <p>C'est un plus, pas une condition. Une maquette IFC ou des plans DXF permettent de placer les capteurs dans l'espace ; sans eux, TwinOS travaille à partir des seules mesures et d'une description simple du bâtiment.</p>
+      </details>
+      <details>
         <summary>Combien vais-je économiser ?</summary>
         <p>Nous ne l'annoncerons pas avant de l'avoir mesuré. Le pilote sert justement à établir une référence de consommation, puis à mesurer l'écart selon l'IPMVP. Si TwinOS n'apporte rien sur votre bâtiment, vous le saurez aussi.</p>
       </details>
       <details>
+        <summary>Le pilote est-il entièrement gratuit ?</summary>
+        <p>Le logiciel TwinOS, son installation et son paramétrage sont offerts pendant le pilote. Si votre site n'a pas déjà le matériel nécessaire (un serveur sur site, une passerelle vers la GTB ou un compteur), ce matériel reste à votre charge. Nous le chiffrons avec vous avant de démarrer, pour que rien ne vous surprenne.</p>
+      </details>
+      <details>
         <summary>Que se passe-t-il après le pilote ?</summary>
-        <p>Rien d'automatique. Si les résultats vous convainquent, nous vous proposerons un abonnement annuel. Sinon, nous désinstallons le serveur et vous gardez le rapport de mesure.</p>
+        <p>Rien d'automatique. Si les résultats vous convainquent, nous vous proposerons un abonnement annuel. Sinon, nous désinstallons le logiciel et vous gardez le rapport de mesure.</p>
       </details>
       <details>
         <summary>Qui est derrière TwinOS ?</summary>
@@ -410,152 +480,155 @@
 </section>
 
 <!-- ─── CONTACT ─── -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-inner">
-      <div class="contact-content reveal">
-        <div class="label">Contact</div>
-        <h2>Parlons de votre bâtiment</h2>
-        <p>
-          Vingt minutes suffisent pour savoir si votre site se prête à un pilote : type de GTB, comptage du chauffage, surface. Échange technique, sans engagement.
-        </p>
-        <div class="contact-info">
-          <div class="info-item">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-              <rect x="2" y="3" width="12" height="10" rx="2"/>
-              <path d="M2 6L8 9.5L14 6"/>
-            </svg>
-            <a href="mailto:hanif@energymind.io">hanif@energymind.io</a>
+<section id="contact" class="band">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <div class="eyebrow" style="--fam:var(--exterieur)">Contact</div>
+      <h2>Parlons de votre bâtiment</h2>
+      <p>Vingt minutes suffisent pour savoir si votre site se prête à un pilote : type de GTB, comptages, surface. Un échange technique, sans engagement.</p>
+      <div class="contact-info">
+        <div><i>@</i><a href="mailto:hanif@energymind.io">hanif@energymind.io</a></div>
+        <div><i>◷︎</i>Réponse sous 2 jours ouvrés</div>
+        <div><i>⌖︎</i>Marseille · interventions en région Sud</div>
+      </div>
+    </div>
+
+    <div class="card form-card reveal">
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <span class="flabel" id="lbl-sujet">Vous aimeriez</span>
+          <div class="chips" role="radiogroup" aria-labelledby="lbl-sujet">
+            <label class="chip" style="--fam:var(--accent)"><input type="radio" name="sujet" value="Lancer un pilote TwinOS" checked><span>Lancer un pilote</span></label>
+            <label class="chip" style="--fam:var(--chauffage)"><input type="radio" name="sujet" value="Un diagnostic sur export GTB"><span>Un diagnostic sur export</span></label>
+            <label class="chip" style="--fam:var(--ventilation)"><input type="radio" name="sujet" value="Voir une démonstration de TwinOS"><span>Voir une démo</span></label>
+            <label class="chip" style="--fam:var(--divers)"><input type="radio" name="sujet" value="Autre chose"><span>Autre chose</span></label>
           </div>
-          <div class="info-item">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-              <circle cx="8" cy="7" r="3"/>
-              <path d="M8 10C5 10 3 11.5 3 13H13C13 11.5 11 10 8 10Z"/>
-            </svg>
-            Réponse sous 2 jours ouvrés
+          <p class="help" id="diagHint" hidden>Pour le diagnostic, le <a href="diagnostic.html#demande">questionnaire dédié</a> va plus vite : il nous donne tout ce qu'il faut pour démarrer.</p>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label class="flabel" for="name">Nom <span class="req">*</span></label>
+            <input class="input" type="text" id="name" autocomplete="name" placeholder="Camille Martin" required>
           </div>
-          <div class="info-item">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-              <path d="M8 2C5.24 2 3 4.24 3 7C3 10.5 8 14 8 14C8 14 13 10.5 13 7C13 4.24 10.76 2 8 2Z"/>
-              <circle cx="8" cy="7" r="2"/>
-            </svg>
-            Marseille · interventions en région Sud
+          <div class="field">
+            <label class="flabel" for="company">Organisation <span class="opt">· facultatif</span></label>
+            <input class="input" type="text" id="company" autocomplete="organization" placeholder="Clinique, école, exploitant…">
           </div>
         </div>
-      </div>
-
-      <div class="contact-form reveal">
-        <form id="contactForm" novalidate>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="name">Nom</label>
-              <input type="text" id="name" autocomplete="name" placeholder="Camille Martin" required>
-            </div>
-            <div class="form-group">
-              <label for="company">Organisation</label>
-              <input type="text" id="company" autocomplete="organization" placeholder="Clinique, école, exploitant…">
-            </div>
+        <div class="field">
+          <span class="flabel" id="lbl-profil">Vous êtes</span>
+          <div class="chips" role="radiogroup" aria-labelledby="lbl-profil">
+            <label class="chip" style="--fam:var(--froid)"><input type="radio" name="profil" value="Exploitant ou mainteneur CVC / GTB"><span>Exploitant ou mainteneur</span></label>
+            <label class="chip" style="--fam:var(--ecs)"><input type="radio" name="profil" value="Clinique ou EHPAD"><span>Clinique ou EHPAD</span></label>
+            <label class="chip" style="--fam:var(--interieur)"><input type="radio" name="profil" value="Établissement d'enseignement"><span>Enseignement</span></label>
+            <label class="chip" style="--fam:var(--exterieur)"><input type="radio" name="profil" value="Collectivité ou acheteur public"><span>Collectivité</span></label>
+            <label class="chip" style="--fam:var(--compteurs)"><input type="radio" name="profil" value="Propriétaire ou gestionnaire de bâtiments"><span>Propriétaire ou gestionnaire</span></label>
+            <label class="chip" style="--fam:var(--divers)"><input type="radio" name="profil" value="Autre"><span>Autre</span></label>
           </div>
-          <div class="form-group">
-            <label for="profile">Vous êtes</label>
-            <select id="profile">
-              <option>Exploitant ou mainteneur CVC / GTB</option>
-              <option>Clinique ou EHPAD</option>
-              <option>Établissement d'enseignement</option>
-              <option>Collectivité ou acheteur public</option>
-              <option>Propriétaire ou gestionnaire de bâtiments</option>
-              <option>Autre</option>
-            </select>
+        </div>
+        <div class="field">
+          <label class="flabel" for="message">Votre bâtiment, en quelques mots</label>
+          <textarea class="input" id="message" placeholder="Surface, marque de la GTB (BACnet ou Modbus), comptages, ce qui vous pose problème…"></textarea>
+          <div class="chips mini" aria-label="Compléter rapidement">
+            <button type="button" class="chip" data-insert="Surface : … m²"><span style="--fam:var(--interieur)">+ Surface</span></button>
+            <button type="button" class="chip" data-insert="GTB : marque …, BACnet/IP ou Modbus TCP"><span style="--fam:var(--compteurs)">+ GTB</span></button>
+            <button type="button" class="chip" data-insert="Comptage : …"><span style="--fam:var(--electricite)">+ Comptages</span></button>
+            <button type="button" class="chip" data-insert="Ce qui nous pose problème : …"><span style="--fam:var(--chauffage)">+ Problème</span></button>
           </div>
-          <div class="form-group">
-            <label for="message">Votre bâtiment</label>
-            <textarea id="message" placeholder="Surface, type de GTB (marque, BACnet ou Modbus), comptage du chauffage, ce qui vous pose problème…"></textarea>
-          </div>
-          <button type="submit" class="form-submit">
-            Préparer mon e-mail
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M2 7H12M7 2L12 7L7 12" stroke-linecap="round"/>
-            </svg>
-          </button>
+        </div>
+        <div class="form-foot">
           <p class="form-note">Le bouton ouvre votre messagerie avec le message prérempli. Rien n'est enregistré sur ce site.</p>
-        </form>
-      </div>
+          <button type="submit" class="btn-primary">
+            Préparer mon e-mail
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="sent-msg" id="sentMsg" role="status" hidden><i>✓</i><span>Votre messagerie s'ouvre avec le message prérempli : il ne reste qu'à l'envoyer. Si rien ne s'ouvre, écrivez-nous à <a href="mailto:hanif@energymind.io">hanif@energymind.io</a>.</span></div>
+      </form>
     </div>
   </div>
 </section>
 </main>
 
-<!-- ─── FOOTER ─── -->
-<div style="border-top: 1px solid var(--line);">
-  <footer>
-    <div class="footer-left">© 2026 NRJMind · TwinOS · Marseille</div>
-    <div class="footer-right">
+<footer class="site">
+  <div class="spectre-line"></div>
+  <div class="foot">
+    <a href="./" class="brand" aria-label="TwinOS par NRJMind, accueil">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <span class="brand-name">Twin<span>OS</span></span>
+    </a>
+    <span>© 2026 NRJMind · TwinOS · Marseille</span>
+    <div class="foot-links">
+      <a href="diagnostic.html">Diagnostic gratuit</a>
       <a href="mentions-legales.html">Mentions légales</a>
       <a href="confidentialite.html">Confidentialité</a>
       <a href="#contact">Contact</a>
     </div>
-  </footer>
-</div>
+  </div>
+</footer>
 
 <script>
-  // ─── SCROLL REVEAL ───
+  // ─── APPARITION AU DÉFILEMENT ───
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), 80);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach(el => observer.observe(el));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach((el) => io.observe(el));
   } else {
-    reveals.forEach(el => el.classList.add('visible'));
+    reveals.forEach((el) => el.classList.add('visible'));
   }
-
-  document.querySelectorAll('.pillars, .pipeline, .audience-grid, .pilot-grid').forEach(parent => {
-    parent.querySelectorAll('.reveal').forEach((el, i) => {
-      el.style.transitionDelay = `${i * 0.1}s`;
-    });
+  document.querySelectorAll('.features, .journey, .audiences, .pilot-grid, .proof-grid, .problem-list').forEach((parent) => {
+    parent.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = `${i * 0.07}s`; });
   });
+
+  // ─── LIEN ACTIF DU MENU ───
+  const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const targets = navLinks.map((a) => document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll', () => {
+    let current = -1;
+    targets.forEach((s, i) => { if (s && scrollY >= s.offsetTop - 140) current = i; });
+    navLinks.forEach((a, i) => a.classList.toggle('active', i === current));
+  }, { passive: true });
 
   // ─── FORMULAIRE → E-MAIL PRÉREMPLI ───
   // GitHub Pages ne peut pas recevoir de formulaire : on ouvre la messagerie du visiteur.
   const CONTACT = 'hanif@energymind.io';
-  document.getElementById('contactForm').addEventListener('submit', (e) => {
+  const form = document.getElementById('contactForm');
+  const message = document.getElementById('message');
+  const picked = (name) => (form.querySelector(`input[name="${name}"]:checked`) || {}).value || '';
+
+  form.addEventListener('change', () => {
+    document.getElementById('diagHint').hidden = picked('sujet') !== 'Un diagnostic sur export GTB';
+  });
+  form.querySelectorAll('[data-insert]').forEach((b) => b.addEventListener('click', () => {
+    const text = b.dataset.insert;
+    message.value = (message.value.trim() ? message.value.replace(/\s*$/, '\n') : '') + text;
+    message.focus();
+    const dots = message.value.lastIndexOf('…');
+    if (dots > -1) message.setSelectionRange(dots, dots + 1);
+  }));
+  form.addEventListener('input', (e) => e.target.classList.remove('invalid'));
+
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
     const name = document.getElementById('name');
-    if (!name.value.trim()) {
-      name.style.borderColor = 'rgba(245,100,100,0.6)';
-      name.focus();
-      return;
-    }
+    if (!name.value.trim()) { name.classList.add('invalid'); name.focus(); return; }
     const company = document.getElementById('company').value.trim();
-    const profile = document.getElementById('profile').value;
-    const message = document.getElementById('message').value.trim();
-    const subject = `Pilote TwinOS${company ? ' · ' + company : ''}`;
+    const sujet = picked('sujet') || 'Prise de contact';
+    const profil = picked('profil');
+    const subject = `${sujet}${company ? ' · ' + company : ''}`;
     const body = [
       'Bonjour,',
       '',
-      message || 'Je souhaite échanger sur un pilote TwinOS pour notre bâtiment.',
+      message.value.trim() || 'Je souhaite échanger sur TwinOS pour notre bâtiment.',
       '',
       `${name.value.trim()}${company ? ', ' + company : ''}`,
-      `Profil : ${profile}`
-    ].join('\n');
-    window.location.href = `mailto:${CONTACT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      profil ? `Profil : ${profil}` : ''
+    ].filter((l, i, a) => l !== '' || i < a.length - 1).join('\n');
+    location.href = `mailto:${CONTACT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    document.getElementById('sentMsg').hidden = false;
   });
-
-  // ─── NAV ACTIVE LINK ───
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
-    navLinks.forEach(a => {
-      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--gold)' : '';
-    });
-  }, { passive: true });
 </script>
 </body>
 </html>

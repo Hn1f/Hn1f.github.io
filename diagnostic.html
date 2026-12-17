@@ -11,58 +11,78 @@
 <meta property="og:title" content="Diagnostic chauffage gratuit en 2 semaines, à partir d'un export GTB">
 <meta property="og:description" content="Un fichier CSV de votre GTB, et vous recevez un diagnostic chiffré : chauffe à vide, loi d'eau, surchauffes, gisement sans travaux.">
 <meta property="og:locale" content="fr_FR">
-<meta name="theme-color" content="#080809">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23F5C400'/%3E%3Cpath d='M8 3L13 5.9V10.1L8 13L3 10.1V5.9L8 3Z' fill='none' stroke='%23080809' stroke-width='1.3'/%3E%3Ccircle cx='8' cy='8' r='1.7' fill='%23080809'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0d0e11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='1' y='1' width='34' height='34' rx='10' fill='%231d2026' stroke='%233a3f4a'/%3E%3Crect x='6' y='8' width='10' height='20' rx='2' fill='%23efe3c8'/%3E%3Ccircle cx='21' cy='11' r='2' fill='%23ff7a59'/%3E%3Ccircle cx='25.5' cy='11' r='2' fill='%23f472b6'/%3E%3Ccircle cx='30' cy='11' r='2' fill='%234cc9f0'/%3E%3Ccircle cx='21' cy='18' r='2' fill='%236d8bff'/%3E%3Ccircle cx='25.5' cy='18' r='2' fill='%23fbbf24'/%3E%3Ccircle cx='30' cy='18' r='2' fill='%23a78bfa'/%3E%3Ccircle cx='21' cy='25' r='2' fill='%238bd450'/%3E%3Ccircle cx='25.5' cy='25' r='2' fill='%232dd4bf'/%3E%3Ccircle cx='30' cy='25' r='2' fill='%23efe3c8'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<nav>
-  <a href="./" class="nav-logo" aria-label="NRJMind, accueil">
-    <span class="logo-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L14 5.5V10.5L8 14L2 10.5V5.5L8 2Z" stroke="#080809" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="#080809"/></svg></span>
-    NRJMind <span class="product">· <b>TwinOS</b></span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#offre">L'offre</a></li>
-    <li><a href="#export">L'export</a></li>
-    <li><a href="#demande">Demander</a></li>
-  </ul>
-  <a href="#demande" class="nav-cta">Demander mon diagnostic</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 36 36">
+    <rect x="1" y="1" width="34" height="34" rx="10" fill="#1d2026" stroke="#3a3f4a"/>
+    <rect x="7" y="9" width="9" height="18" rx="2" fill="#efe3c8"/>
+    <circle cx="21" cy="11" r="1.6" fill="#ff7a59"/><circle cx="25" cy="11" r="1.6" fill="#f472b6"/><circle cx="29" cy="11" r="1.6" fill="#4cc9f0"/>
+    <circle cx="21" cy="18" r="1.6" fill="#6d8bff"/><circle cx="25" cy="18" r="1.6" fill="#fbbf24"/><circle cx="29" cy="18" r="1.6" fill="#a78bfa"/>
+    <circle cx="21" cy="25" r="1.6" fill="#8bd450"/><circle cx="25" cy="25" r="1.6" fill="#2dd4bf"/><circle cx="29" cy="25" r="1.6" fill="#efe3c8"/>
+  </symbol>
+</svg>
+
+<nav class="top">
+  <div class="nav-inner">
+    <a href="./" class="brand" aria-label="TwinOS par NRJMind, accueil">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <div>
+        <div class="brand-name">Twin<span>OS</span></div>
+        <div class="brand-sub">par NRJMind</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="./">Accueil</a></li>
+      <li><a href="#offre">L'offre</a></li>
+      <li><a href="#export">L'export</a></li>
+      <li><a href="#demande">Demander</a></li>
+    </ul>
+    <a href="#demande" class="btn-primary">Demander mon diagnostic</a>
+  </div>
+  <div class="spectre-line"></div>
 </nav>
 
-<main class="diag">
+<main>
 
 <!-- ─── EN-TÊTE ─── -->
 <section id="offre" class="diag-hero">
   <div class="container">
-    <span class="hero-tag">Diagnostic gratuit · 2 semaines · sans engagement</span>
-    <h1 class="hero-title">Envoyez un export de votre GTB.<br><span class="accent">Recevez ce que votre chauffage gaspille.</span></h1>
+    <span class="pill-tag"><span class="live-dot"></span>Diagnostic gratuit · 2 semaines · sans engagement</span>
+    <h1>Envoyez un export de votre GTB.<br><span class="spectre-text">Recevez ce que votre chauffage gaspille.</span></h1>
     <p class="hero-sub">Pas de visite, pas de matériel, pas de pilote à signer : un fichier CSV ou Excel suffit. En 2 semaines, nous vous rendons un diagnostic chiffré, avec un niveau de confiance pour chaque chiffre.</p>
     <div class="hero-actions">
-      <a href="#demande" class="btn-primary">Remplir le questionnaire</a>
+      <a href="#demande" class="btn-primary">
+        Remplir le questionnaire
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
       <a href="#export" class="btn-ghost">Que faut-il exporter ?</a>
     </div>
 
     <div class="diag-grid">
-      <div class="pilot-card">
-        <h3>Ce que vous recevez</h3>
+      <div class="card">
+        <div class="eyebrow" style="--fam:var(--chauffage)">Ce que vous recevez</div>
         <ul class="check-list">
-          <li><strong>Chauffe à vide</strong> : chaleur livrée la nuit, le week-end, en vacances, et pièces vides maintenues en température</li>
-          <li><strong>Loi d'eau</strong> : la courbe réelle de chaque circuit, ses retouches manuelles, les circuits trop chauds</li>
-          <li><strong>Dérives et confort</strong> : surchauffes, chauffage par temps doux, vannes et capteurs suspects</li>
-          <li><strong>Gisement chiffré</strong> sans travaux, en kWh et en euros par an, avec un niveau de confiance selon l'ASHRAE Guideline 14</li>
-          <li>Une restitution en visio de 45 minutes et le rapport en PDF</li>
+          <li><span><strong>Chauffe à vide</strong> : chaleur livrée la nuit, le week-end, en vacances, et pièces vides maintenues en température</span></li>
+          <li><span><strong>Loi d'eau</strong> : la courbe réelle de chaque circuit, ses retouches manuelles, les circuits trop chauds</span></li>
+          <li><span><strong>Dérives et confort</strong> : surchauffes, chauffage par temps doux, vannes et capteurs suspects</span></li>
+          <li><span><strong>Gisement chiffré</strong> sans travaux, en kWh et en euros par an, avec un niveau de confiance selon l'ASHRAE Guideline 14</span></li>
+          <li><span>Une restitution en visio de 45 minutes et le rapport en PDF</span></li>
         </ul>
       </div>
-      <div class="pilot-card">
-        <h3>Comment ça se passe</h3>
-        <ol class="steps">
-          <li><span>J0</span>Vous remplissez le questionnaire ci-dessous et nous transmettez l'export.</li>
-          <li><span>J1–J2</span>Nous vérifions les données. S'il manque un point, une seule question groupée.</li>
-          <li><span>J3–J9</span>Analyse : jumeau calé sur vos mesures, testé sur une période qu'il n'a jamais vue.</li>
-          <li><span>J10</span>Restitution et rapport. Vous décidez seuls de la suite.</li>
+      <div class="card">
+        <div class="eyebrow" style="--fam:var(--ventilation)">Comment ça se passe</div>
+        <ol class="timeline">
+          <li style="--fam:var(--interieur)"><span>J0</span>Vous remplissez le questionnaire ci-dessous et nous transmettez l'export.</li>
+          <li style="--fam:var(--froid)"><span>J1–J2</span>Nous vérifions les données. S'il manque un point, une seule question groupée.</li>
+          <li style="--fam:var(--chauffage)"><span>J3–J9</span>Analyse : jumeau calé sur vos mesures, testé sur une période qu'il n'a jamais vue.</li>
+          <li style="--fam:var(--exterieur)"><span>J10</span>Restitution et rapport. Vous décidez seuls de la suite.</li>
         </ol>
       </div>
     </div>
@@ -77,7 +97,7 @@
 <section id="export">
   <div class="container">
     <div class="section-head">
-      <div class="label">L'export demandé</div>
+      <div class="eyebrow" style="--fam:var(--compteurs)">L'export demandé</div>
       <h2>Ce que votre GTB sait déjà sortir</h2>
       <p>Exportez dans le format natif de votre superviseur : CSV ou Excel, une colonne par point ou une ligne par mesure, zip accepté. Personne n'a à reformater quoi que ce soit.</p>
     </div>
@@ -92,205 +112,250 @@
           <tr><td>Consigne de départ, loi d'eau programmée</td><td><span class="prio p2">Très utile</span></td><td>Distinguer le réglage voulu de la dérive</td></tr>
           <tr><td>Températures et consignes des pièces</td><td><span class="prio p2">Très utile</span></td><td>Confort, surchauffe, réduit réel</td></tr>
           <tr><td>Vannes 3 voies, pompes</td><td><span class="prio p3">Utile</span></td><td>Vannes bloquées, pompes toujours en marche</td></tr>
-          <tr><td>Présence, CO₂, électricité, gaz</td><td><span class="prio p3">Bonus</span></td><td>Pièces vides chauffées, vision complète</td></tr>
+          <tr><td>Présence, CO₂, électricité, gaz</td><td><span class="prio p4">Bonus</span></td><td>Pièces vides chauffées, vision complète</td></tr>
         </tbody>
       </table>
     </div>
     <div class="diag-facts">
-      <div><b>Pas de temps</b>15 minutes idéalement, 1 heure au minimum</div>
-      <div><b>Durée</b>Au moins une saison de chauffe complète, idéalement 12 à 24 mois</div>
-      <div><b>Données personnelles</b>Aucune : points collectifs seulement, ni noms d'occupants, ni consommations par logement</div>
+      <div class="card"><b>Pas de temps</b>15 minutes idéalement, 1 heure au minimum</div>
+      <div class="card"><b>Durée</b>Au moins une saison de chauffe complète, idéalement 12 à 24 mois</div>
+      <div class="card"><b>Données personnelles</b>Aucune : points collectifs seulement, ni noms d'occupants, ni consommations par logement</div>
     </div>
   </div>
 </section>
 
 <!-- ─── QUESTIONNAIRE ─── -->
-<section id="demande">
+<section id="demande" class="band">
   <div class="container">
-    <div class="section-head">
-      <div class="label">Questionnaire</div>
+    <div class="section-head center">
+      <div class="eyebrow" style="--fam:var(--exterieur)">Questionnaire</div>
       <h2>Demander mon diagnostic</h2>
-      <p>Cinq minutes. Les champs marqués d'un astérisque sont obligatoires ; pour le reste, « je ne sais pas » est une bonne réponse.</p>
+      <p>Cinq petites étapes, cinq minutes. Pour tout ce qui n'est pas marqué d'un astérisque, « je ne sais pas » est une bonne réponse.</p>
     </div>
 
-    <div class="contact-form diag-form">
-      <form id="diagForm" novalidate>
+    <div class="wizard">
+      <ol class="stepper" id="stepper" aria-label="Étapes du questionnaire">
+        <li style="--fam:var(--interieur)"><span class="bar"></span><button type="button" class="name" data-goto="0"><b>01</b><span>Vous</span></button></li>
+        <li style="--fam:var(--froid)"><span class="bar"></span><button type="button" class="name" data-goto="1"><b>02</b><span>Le bâtiment</span></button></li>
+        <li style="--fam:var(--chauffage)"><span class="bar"></span><button type="button" class="name" data-goto="2"><b>03</b><span>Le chauffage</span></button></li>
+        <li style="--fam:var(--compteurs)"><span class="bar"></span><button type="button" class="name" data-goto="3"><b>04</b><span>GTB et export</span></button></li>
+        <li style="--fam:var(--exterieur)"><span class="bar"></span><button type="button" class="name" data-goto="4"><b>05</b><span>Envoi</span></button></li>
+      </ol>
 
-        <fieldset>
-          <legend>1 · Vous</legend>
-          <div class="form-row">
-            <div class="form-group"><label for="nom">Nom et prénom *</label><input type="text" id="nom" name="nom" autocomplete="name" required></div>
-            <div class="form-group"><label for="organisation">Organisation *</label><input type="text" id="organisation" name="organisation" autocomplete="organization" required></div>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label for="email">E-mail professionnel *</label><input type="email" id="email" name="email" autocomplete="email" required></div>
-            <div class="form-group"><label for="telephone">Téléphone</label><input type="tel" id="telephone" name="telephone" autocomplete="tel"></div>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label for="fonction">Fonction</label><input type="text" id="fonction" name="fonction" autocomplete="organization-title" placeholder="Responsable technique, chargé d'affaires…"></div>
-            <div class="form-group"><label for="profil">Vous êtes *</label>
-              <select id="profil" name="profil" required>
-                <option value="">Choisir…</option>
-                <option>Exploitant ou mainteneur CVC</option>
-                <option>Intégrateur GTB</option>
-                <option>Bailleur social</option>
-                <option>Syndic de copropriété</option>
-                <option>Collectivité</option>
-                <option>Propriétaire ou gestionnaire de bâtiments tertiaires</option>
-                <option>Autre</option>
-              </select>
+      <div class="card wiz-card" id="wizCard">
+        <form id="diagForm" novalidate>
+
+          <!-- 1 · Vous -->
+          <fieldset class="wiz-step active" style="--fam:var(--interieur)">
+            <header><i>◎</i><div><h3>Vous</h3><p>Pour savoir à qui rendre le diagnostic.</p></div></header>
+            <div class="row">
+              <div class="field"><label class="flabel" for="nom">Nom et prénom <span class="req">*</span></label><input class="input" type="text" id="nom" name="nom" autocomplete="name" placeholder="Camille Martin" required></div>
+              <div class="field"><label class="flabel" for="organisation">Organisation <span class="req">*</span></label><input class="input" type="text" id="organisation" name="organisation" autocomplete="organization" placeholder="Exploitant Sud, Clinique du Parc…" required></div>
+            </div>
+            <div class="row">
+              <div class="field"><label class="flabel" for="email">E-mail professionnel <span class="req">*</span></label><input class="input" type="email" id="email" name="email" autocomplete="email" placeholder="camille@exemple.fr" required></div>
+              <div class="field"><label class="flabel" for="telephone">Téléphone <span class="opt">· facultatif</span></label><input class="input" type="tel" id="telephone" name="telephone" autocomplete="tel" placeholder="06 12 34 56 78"></div>
+            </div>
+            <div class="field"><label class="flabel" for="fonction">Fonction <span class="opt">· facultatif</span></label><input class="input" type="text" id="fonction" name="fonction" autocomplete="organization-title" placeholder="Responsable technique, chargé d'affaires…"></div>
+            <div class="field">
+              <span class="flabel" id="lbl-profil">Vous êtes <span class="req">*</span></span>
+              <div class="chips" role="radiogroup" aria-labelledby="lbl-profil" data-required="profil">
+                <label class="chip" style="--fam:var(--froid)"><input type="radio" name="profil" value="Exploitant ou mainteneur CVC"><span>Exploitant ou mainteneur CVC</span></label>
+                <label class="chip" style="--fam:var(--compteurs)"><input type="radio" name="profil" value="Intégrateur GTB"><span>Intégrateur GTB</span></label>
+                <label class="chip" style="--fam:var(--ecs)"><input type="radio" name="profil" value="Bailleur social"><span>Bailleur social</span></label>
+                <label class="chip" style="--fam:var(--interieur)"><input type="radio" name="profil" value="Syndic de copropriété"><span>Syndic</span></label>
+                <label class="chip" style="--fam:var(--exterieur)"><input type="radio" name="profil" value="Collectivité"><span>Collectivité</span></label>
+                <label class="chip" style="--fam:var(--electricite)"><input type="radio" name="profil" value="Propriétaire ou gestionnaire de bâtiments tertiaires"><span>Propriétaire ou gestionnaire</span></label>
+                <label class="chip" style="--fam:var(--divers)"><input type="radio" name="profil" value="Autre"><span>Autre</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 2 · Le bâtiment -->
+          <fieldset class="wiz-step" style="--fam:var(--froid)">
+            <header><i>⌂&#xFE0E;</i><div><h3>Le bâtiment</h3><p>Son usage et sa commune suffisent pour la météo et les ordres de grandeur.</p></div></header>
+            <div class="field">
+              <span class="flabel" id="lbl-usage">Usage principal <span class="req">*</span></span>
+              <div class="chips" role="radiogroup" aria-labelledby="lbl-usage" data-required="usage">
+                <label class="chip" style="--fam:var(--froid)"><input type="radio" name="usage" value="Bureaux"><span>Bureaux</span></label>
+                <label class="chip" style="--fam:var(--interieur)"><input type="radio" name="usage" value="Enseignement"><span>Enseignement</span></label>
+                <label class="chip" style="--fam:var(--ecs)"><input type="radio" name="usage" value="Santé, EHPAD"><span>Santé, EHPAD</span></label>
+                <label class="chip" style="--fam:var(--chauffage)"><input type="radio" name="usage" value="Logement collectif"><span>Logement collectif</span></label>
+                <label class="chip" style="--fam:var(--exterieur)"><input type="radio" name="usage" value="Équipement sportif ou culturel"><span>Sport ou culture</span></label>
+                <label class="chip" style="--fam:var(--electricite)"><input type="radio" name="usage" value="Commerce"><span>Commerce</span></label>
+                <label class="chip" style="--fam:var(--compteurs)"><input type="radio" name="usage" value="Industrie, laboratoire"><span>Industrie, laboratoire</span></label>
+                <label class="chip" style="--fam:var(--divers)"><input type="radio" name="usage" value="Autre"><span>Autre</span></label>
+              </div>
+            </div>
+            <div class="field"><label class="flabel" for="ville">Commune ou code postal <span class="req">*</span></label><input class="input" type="text" id="ville" name="ville" placeholder="13001 ou Marseille" required></div>
+            <div class="row">
+              <div class="field"><label class="flabel" for="surface">Surface chauffée <span class="opt">· en m²</span></label><input class="input" type="number" id="surface" name="surface" min="0" step="1" inputmode="numeric" placeholder="3500"></div>
+              <div class="field"><label class="flabel" for="nb_batiments">Nombre de bâtiments concernés</label><input class="input" type="number" id="nb_batiments" name="nb_batiments" min="1" step="1" inputmode="numeric" value="1"></div>
+            </div>
+          </fieldset>
+
+          <!-- 3 · Le chauffage -->
+          <fieldset class="wiz-step" style="--fam:var(--chauffage)">
+            <header><i>♨&#xFE0E;</i><div><h3>Le chauffage</h3><p>D'où vient la chaleur, et comment elle arrive dans les pièces.</p></div></header>
+            <div class="field">
+              <span class="flabel" id="lbl-production">Production de chaleur <span class="req">*</span></span>
+              <div class="chips" role="radiogroup" aria-labelledby="lbl-production" data-required="production">
+                <label class="chip" style="--fam:var(--chauffage)"><input type="radio" name="production" value="Chaudière gaz"><span>Chaudière gaz</span></label>
+                <label class="chip" style="--fam:var(--electricite)"><input type="radio" name="production" value="Chaudière fioul ou bois"><span>Fioul ou bois</span></label>
+                <label class="chip" style="--fam:var(--ecs)"><input type="radio" name="production" value="Réseau de chaleur"><span>Réseau de chaleur</span></label>
+                <label class="chip" style="--fam:var(--ventilation)"><input type="radio" name="production" value="Pompe à chaleur eau"><span>Pompe à chaleur</span></label>
+                <label class="chip" style="--fam:var(--interieur)"><input type="radio" name="production" value="Mixte"><span>Mixte</span></label>
+                <label class="chip" style="--fam:var(--divers)"><input type="radio" name="production" value="Je ne sais pas"><span>Je ne sais pas</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="flabel" id="lbl-emetteurs">Émetteurs <span class="opt">· plusieurs choix possibles</span></span>
+              <div class="chips" aria-labelledby="lbl-emetteurs">
+                <label class="chip" style="--fam:var(--chauffage)"><input type="checkbox" name="emetteurs" value="Radiateurs"><span>Radiateurs</span></label>
+                <label class="chip" style="--fam:var(--electricite)"><input type="checkbox" name="emetteurs" value="Planchers chauffants"><span>Planchers chauffants</span></label>
+                <label class="chip" style="--fam:var(--ventilation)"><input type="checkbox" name="emetteurs" value="Centrales de traitement d'air"><span>Centrales de traitement d'air</span></label>
+                <label class="chip" style="--fam:var(--froid)"><input type="checkbox" name="emetteurs" value="Ventilo-convecteurs"><span>Ventilo-convecteurs</span></label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field"><label class="flabel" for="circuits">Nombre de circuits de chauffage</label><input class="input" type="number" id="circuits" name="circuits" min="0" step="1" inputmode="numeric" placeholder="4"></div>
+              <div class="field"><label class="flabel" for="prix">Prix du kWh chaleur <span class="opt">· € TTC</span></label><input class="input" type="text" id="prix" name="prix" inputmode="decimal" placeholder="0,10"></div>
+            </div>
+          </fieldset>
+
+          <!-- 4 · GTB et export -->
+          <fieldset class="wiz-step" style="--fam:var(--compteurs)">
+            <header><i>◉&#xFE0E;</i><div><h3>La GTB et l'export</h3><p>Ce que votre supervision garde en mémoire. Pas encore d'export ? Envoyez le questionnaire seul.</p></div></header>
+            <div class="row">
+              <div class="field"><label class="flabel" for="gtb">Marque ou superviseur de la GTB <span class="req">*</span></label><input class="input" type="text" id="gtb" name="gtb" required placeholder="Desigo CC, Niagara, PcVue, Sauter…"></div>
+              <div class="field"><label class="flabel" for="debut">Données disponibles depuis</label><input class="input" type="month" id="debut" name="debut"></div>
+            </div>
+            <div class="field">
+              <span class="flabel" id="lbl-historiques">Les historiques sont-ils archivés ? <span class="req">*</span></span>
+              <div class="chips" role="radiogroup" aria-labelledby="lbl-historiques" data-required="historiques">
+                <label class="chip" style="--fam:var(--exterieur)"><input type="radio" name="historiques" value="Oui"><span>Oui</span></label>
+                <label class="chip" style="--fam:var(--crit)"><input type="radio" name="historiques" value="Non"><span>Non</span></label>
+                <label class="chip" style="--fam:var(--divers)"><input type="radio" name="historiques" value="Je ne sais pas"><span>Je ne sais pas</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="flabel" id="lbl-pas">Pas de temps</span>
+              <div class="chips" role="radiogroup" aria-labelledby="lbl-pas">
+                <label class="chip" style="--fam:var(--exterieur)"><input type="radio" name="pas" value="5 minutes ou moins"><span>5 min ou moins</span></label>
+                <label class="chip" style="--fam:var(--compteurs)"><input type="radio" name="pas" value="10 à 15 minutes"><span>10 à 15 min</span></label>
+                <label class="chip" style="--fam:var(--electricite)"><input type="radio" name="pas" value="1 heure"><span>1 heure</span></label>
+                <label class="chip" style="--fam:var(--chauffage)"><input type="radio" name="pas" value="Plus d'une heure"><span>Plus d'une heure</span></label>
+                <label class="chip" style="--fam:var(--divers)"><input type="radio" name="pas" value="Je ne sais pas" checked><span>Je ne sais pas</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="flabel" id="lbl-points">Points disponibles <span class="opt">· cochez ce que vous avez</span></span>
+              <div class="chips" aria-labelledby="lbl-points">
+                <label class="chip" style="--fam:var(--exterieur)"><input type="checkbox" name="points" value="T extérieure"><span>T extérieure</span></label>
+                <label class="chip" style="--fam:var(--chauffage)"><input type="checkbox" name="points" value="Départ eau par circuit"><span>Départ eau par circuit</span></label>
+                <label class="chip" style="--fam:var(--chauffage)"><input type="checkbox" name="points" value="Retour eau par circuit"><span>Retour eau par circuit</span></label>
+                <label class="chip" style="--fam:var(--compteurs)"><input type="checkbox" name="points" value="Compteurs de chaleur"><span>Compteurs de chaleur</span></label>
+                <label class="chip" style="--fam:var(--chauffage)"><input type="checkbox" name="points" value="Consigne de départ"><span>Consigne de départ</span></label>
+                <label class="chip" style="--fam:var(--interieur)"><input type="checkbox" name="points" value="T et consignes des pièces"><span>T et consignes des pièces</span></label>
+                <label class="chip" style="--fam:var(--froid)"><input type="checkbox" name="points" value="Vannes, pompes"><span>Vannes, pompes</span></label>
+                <label class="chip" style="--fam:var(--ventilation)"><input type="checkbox" name="points" value="Présence, CO₂"><span>Présence, CO₂</span></label>
+              </div>
+            </div>
+            <div class="field"><label class="flabel" for="horaires">Horaires d'occupation</label><input class="input" type="text" id="horaires" name="horaires" placeholder="Lun–ven 7 h–19 h, fermé l'été"></div>
+            <div class="field"><label class="flabel" for="commentaire">Ce qui vous pose problème</label><textarea class="input" id="commentaire" name="commentaire" placeholder="Plaintes de confort, facture en hausse, réglages hérités, décret tertiaire…"></textarea></div>
+            <div class="field" id="fileGroup" hidden>
+              <span class="flabel">Votre export <span class="opt">· facultatif maintenant</span></span>
+              <label class="dropzone" id="dropzone">
+                <input type="file" id="fichiers" multiple accept=".csv,.txt,.tsv,.xlsx,.xls,.xlsm,.zip,.gz">
+                <span class="dz-ico">⇪</span>
+                <b>Glissez vos fichiers ici, ou cliquez pour les choisir</b>
+                <small>CSV, Excel, zip ou gz · 2 Go et 20 fichiers au maximum · zip conseillé</small>
+              </label>
+              <ul class="file-list" id="fileList"></ul>
+              <p class="help">Pas encore prêt ? Envoyez le questionnaire seul : nous vous dirons comment nous transmettre l'export.</p>
+            </div>
+          </fieldset>
+
+          <!-- 5 · Envoi -->
+          <fieldset class="wiz-step" style="--fam:var(--exterieur)">
+            <header><i>✓</i><div><h3>Vérifier et envoyer</h3><p>Un dernier coup d'œil, puis votre accord pour l'analyse.</p></div></header>
+            <div class="recap" id="recap"></div>
+            <label class="consent"><input type="checkbox" id="consent_diag" name="consent_diag" value="oui" required>
+              <span><strong>J'accepte</strong> que NRJMind utilise les informations de ce questionnaire et les données de l'export <strong>uniquement pour réaliser ce diagnostic</strong>. Les données sont reçues sur le serveur de NRJMind et analysées sans service cloud ni IA en ligne ; elles ne sont ni publiées ni transmises, et sont effacées 3 mois après la remise du rapport, sauf pilote signé. <span class="req">*</span></span>
+            </label>
+            <label class="consent"><input type="checkbox" id="consent_rd" name="consent_rd" value="oui">
+              <span><em>Facultatif.</em> J'accepte que des séries de mesures de ce bâtiment, dé-identifiées (nom, adresse et libellés remplacés par des codes, dates décalées, localisation réduite à la zone climatique), soient conservées pour améliorer les modèles de TwinOS. Elles ne sont jamais vendues, publiées ni transmises. Je peux retirer cet accord à tout moment par e-mail ; elles sont alors effacées sous 30 jours. En contrepartie, le diagnostic est mis à jour gratuitement dans 12 mois. Refuser ne change rien au diagnostic.</span>
+            </label>
+            <p class="help">Merci de n'exporter que des points techniques collectifs. Détails dans notre <a href="confidentialite.html#diagnostic">politique de confidentialité</a>.</p>
+            <div class="hp" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
+            <div class="progress" id="progress" hidden>
+              <div class="track"><div class="fill" id="progressFill"></div></div>
+              <small id="progressText">Envoi…</small>
+            </div>
+          </fieldset>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <div class="wiz-nav">
+            <button type="button" class="btn-ghost" id="prevBtn" hidden>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8L7 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Retour
+            </button>
+            <span class="count" id="stepCount">Étape 1 sur 5</span>
+            <div>
+              <span class="kbd" id="enterHint">Entrée ↵</span>
+              <button type="button" class="btn-primary" id="nextBtn" data-next>
+                Continuer
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="submit" class="btn-primary" id="submitBtn">
+                <span id="submitLabel">Envoyer ma demande</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
             </div>
           </div>
-        </fieldset>
+          <p class="form-note" id="formNote" style="margin-top:14px"></p>
+        </form>
+      </div>
 
-        <fieldset>
-          <legend>2 · Le bâtiment</legend>
-          <div class="form-row">
-            <div class="form-group"><label for="usage">Usage principal *</label>
-              <select id="usage" name="usage" required>
-                <option value="">Choisir…</option>
-                <option>Bureaux</option>
-                <option>Enseignement</option>
-                <option>Santé, EHPAD</option>
-                <option>Logement collectif</option>
-                <option>Équipement sportif ou culturel</option>
-                <option>Commerce</option>
-                <option>Industrie, laboratoire</option>
-                <option>Autre</option>
-              </select>
-            </div>
-            <div class="form-group"><label for="ville">Commune ou code postal *</label><input type="text" id="ville" name="ville" required placeholder="13001"></div>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label for="surface">Surface chauffée (m²)</label><input type="number" id="surface" name="surface" min="0" step="1" placeholder="3500"></div>
-            <div class="form-group"><label for="nb_batiments">Nombre de bâtiments concernés</label><input type="number" id="nb_batiments" name="nb_batiments" min="1" step="1" value="1"></div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>3 · Le chauffage</legend>
-          <div class="form-row">
-            <div class="form-group"><label for="production">Production de chaleur *</label>
-              <select id="production" name="production" required>
-                <option value="">Choisir…</option>
-                <option>Chaudière gaz</option>
-                <option>Chaudière fioul ou bois</option>
-                <option>Réseau de chaleur</option>
-                <option>Pompe à chaleur eau</option>
-                <option>Mixte</option>
-                <option>Je ne sais pas</option>
-              </select>
-            </div>
-            <div class="form-group"><label for="circuits">Nombre de circuits de chauffage</label><input type="number" id="circuits" name="circuits" min="0" step="1" placeholder="4"></div>
-          </div>
-          <div class="form-group">
-            <span class="group-label">Émetteurs</span>
-            <div class="checks">
-              <label class="check"><input type="checkbox" name="emetteurs" value="Radiateurs"> Radiateurs</label>
-              <label class="check"><input type="checkbox" name="emetteurs" value="Planchers chauffants"> Planchers chauffants</label>
-              <label class="check"><input type="checkbox" name="emetteurs" value="Centrales de traitement d'air"> Centrales de traitement d'air</label>
-              <label class="check"><input type="checkbox" name="emetteurs" value="Ventilo-convecteurs"> Ventilo-convecteurs</label>
-            </div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>4 · La GTB et l'export</legend>
-          <div class="form-row">
-            <div class="form-group"><label for="gtb">Marque ou superviseur de la GTB *</label><input type="text" id="gtb" name="gtb" required placeholder="Desigo CC, Niagara, PcVue, Sauter…"></div>
-            <div class="form-group"><label for="historiques">Les historiques sont-ils archivés ? *</label>
-              <select id="historiques" name="historiques" required>
-                <option value="">Choisir…</option>
-                <option>Oui</option>
-                <option>Non</option>
-                <option>Je ne sais pas</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label for="debut">Données disponibles depuis</label><input type="month" id="debut" name="debut"></div>
-            <div class="form-group"><label for="pas">Pas de temps</label>
-              <select id="pas" name="pas">
-                <option>Je ne sais pas</option>
-                <option>5 minutes ou moins</option>
-                <option>10 à 15 minutes</option>
-                <option>1 heure</option>
-                <option>Plus d'une heure</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <span class="group-label">Points disponibles</span>
-            <div class="checks">
-              <label class="check"><input type="checkbox" name="points" value="T extérieure"> T extérieure</label>
-              <label class="check"><input type="checkbox" name="points" value="Départ eau par circuit"> Départ eau par circuit</label>
-              <label class="check"><input type="checkbox" name="points" value="Retour eau par circuit"> Retour eau par circuit</label>
-              <label class="check"><input type="checkbox" name="points" value="Compteurs de chaleur"> Compteurs de chaleur</label>
-              <label class="check"><input type="checkbox" name="points" value="Consigne de départ"> Consigne de départ</label>
-              <label class="check"><input type="checkbox" name="points" value="T et consignes des pièces"> T et consignes des pièces</label>
-              <label class="check"><input type="checkbox" name="points" value="Vannes, pompes"> Vannes, pompes</label>
-              <label class="check"><input type="checkbox" name="points" value="Présence, CO₂"> Présence, CO₂</label>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label for="horaires">Horaires d'occupation</label><input type="text" id="horaires" name="horaires" placeholder="Lun–ven 7 h–19 h, fermé l'été"></div>
-            <div class="form-group"><label for="prix">Prix du kWh chaleur (€ TTC)</label><input type="text" id="prix" name="prix" inputmode="decimal" placeholder="0,10"></div>
-          </div>
-          <div class="form-group"><label for="commentaire">Ce qui vous pose problème</label><textarea id="commentaire" name="commentaire" placeholder="Plaintes de confort, facture en hausse, réglages hérités, décret tertiaire…"></textarea></div>
-
-          <div class="form-group" id="fileGroup" hidden>
-            <label for="fichiers">Votre export (CSV, Excel, zip)</label>
-            <input type="file" id="fichiers" name="fichiers" multiple accept=".csv,.txt,.tsv,.xlsx,.xls,.xlsm,.zip,.gz">
-            <p class="field-help">2 Go au maximum, zip conseillé. Pas encore prêt ? Envoyez le questionnaire seul, nous vous dirons comment nous transmettre l'export.</p>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>5 · Vos données</legend>
-          <label class="check consent"><input type="checkbox" id="consent_diag" name="consent_diag" value="oui" required>
-            <span>* J'accepte que NRJMind utilise les informations de ce questionnaire et les données de l'export <strong>uniquement pour réaliser ce diagnostic</strong>. Les données sont reçues sur le serveur de NRJMind et analysées sans service cloud ni IA en ligne ; elles ne sont ni publiées ni transmises, et sont effacées 3 mois après la remise du rapport, sauf pilote signé.</span>
-          </label>
-          <label class="check consent"><input type="checkbox" id="consent_rd" name="consent_rd" value="oui">
-            <span><em>Facultatif.</em> J'accepte que des séries de mesures de ce bâtiment, dé-identifiées (nom, adresse et libellés remplacés par des codes, dates décalées, localisation réduite à la zone climatique), soient conservées pour améliorer les modèles de TwinOS. Elles ne sont jamais vendues, publiées ni transmises. Je peux retirer cet accord à tout moment par e-mail ; elles sont alors effacées sous 30 jours. En contrepartie, le diagnostic est mis à jour gratuitement dans 12 mois. Refuser ne change rien au diagnostic.</span>
-          </label>
-          <p class="field-help">Merci de n'exporter que des points techniques collectifs. Détails dans notre <a href="confidentialite.html#diagnostic">politique de confidentialité</a>.</p>
-        </fieldset>
-
-        <div class="hp" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
-        <p class="form-error" id="formError" role="alert" hidden></p>
-        <button type="submit" class="form-submit" id="submitBtn">
-          Envoyer ma demande
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7H12M7 2L12 7L7 12" stroke-linecap="round"/></svg>
-        </button>
-        <p class="form-note" id="formNote"></p>
-      </form>
-
-      <!-- Étape 2 : dépôt de l'export -->
-      <div class="diag-done" id="diagDone" hidden tabindex="-1">
-        <div class="success-icon" aria-hidden="true">✓</div>
-        <h3 id="doneTitle">Demande prête</h3>
+      <!-- Après l'envoi -->
+      <div class="card done-card" id="diagDone" hidden tabindex="-1">
+        <div class="done-mark" id="doneMark">✓</div>
+        <h3 id="doneTitle">Demande reçue</h3>
         <p id="doneText"></p>
-        <div class="depot" id="depotBlock" hidden>
-          <p><strong>Étape 2 : déposez votre export.</strong> Le lien ci-dessous ouvre un espace de dépôt sécurisé, sans compte à créer. Nommez vos fichiers avec le nom de votre organisation.</p>
+        <div class="done-ref" id="doneRef" hidden>Référence <b id="doneRefValue"></b></div>
+        <div class="done-next">
+          <div style="--fam:var(--froid)"><b>J1–J2</b>Nous vérifions les données et revenons vers vous.</div>
+          <div style="--fam:var(--chauffage)"><b>J3–J9</b>Analyse : jumeau calé sur vos mesures.</div>
+          <div style="--fam:var(--exterieur)"><b>J10</b>Restitution en visio et rapport PDF.</div>
+        </div>
+        <div id="depotBlock" hidden style="margin-top:26px">
+          <p class="help" style="margin-bottom:12px"><strong>Étape suivante : déposez votre export.</strong> Le lien ouvre un espace de dépôt sécurisé, sans compte à créer. Nommez vos fichiers avec le nom de votre organisation.</p>
           <a class="btn-primary" id="depotLink" href="#" target="_blank" rel="noopener">Déposer mon export</a>
         </div>
-        <p class="field-help" id="depotFallback" hidden>Pour l'export, envoyez un lien de partage (WeTransfer, SharePoint, Drive…) à <a href="mailto:hanif@energymind.io">hanif@energymind.io</a>, pas de pièce jointe lourde.</p>
+        <p class="help" id="depotFallback" hidden>Pour l'export, envoyez un lien de partage (WeTransfer, SharePoint, Drive…) à <a href="mailto:hanif@energymind.io">hanif@energymind.io</a>, pas de pièce jointe lourde.</p>
       </div>
     </div>
   </div>
 </section>
 </main>
 
-<div style="border-top: 1px solid var(--line);">
-  <footer>
-    <div class="footer-left">© 2026 NRJMind · TwinOS · Marseille</div>
-    <div class="footer-right">
+<footer class="site">
+  <div class="spectre-line"></div>
+  <div class="foot">
+    <a href="./" class="brand" aria-label="TwinOS par NRJMind, accueil">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <span class="brand-name">Twin<span>OS</span></span>
+    </a>
+    <span>© 2026 NRJMind · TwinOS · Marseille</span>
+    <div class="foot-links">
+      <a href="./">Accueil</a>
       <a href="mentions-legales.html">Mentions légales</a>
       <a href="confidentialite.html">Confidentialité</a>
       <a href="./#contact">Contact</a>
     </div>
-  </footer>
-</div>
+  </div>
+</footer>
 
 <script>
   // ─── RÉGLAGES ───
@@ -298,140 +363,315 @@
   //   Vide = pas de serveur : le bouton prépare un e-mail prérempli.
   //   Si le récepteur ne répond pas, la page se replie sur l'e-mail prérempli : aucune demande n'est perdue.
   // DEPOT_URL : lien de dépôt alternatif (facultatif), proposé après envoi si aucun fichier n'a été joint.
+  // Les noms des champs (nom, organisation, profil, usage…, fichiers, consent_diag, consent_rd, site_web) sont ceux
+  // qu'attend le récepteur : ne pas les renommer.
   const CONFIG = {
     ENDPOINT: 'https://depot.energymind.io/diagnostic',
     DEPOT_URL: '',
     CONTACT: 'hanif@energymind.io',
-    MAX_UPLOAD_MB: 2000
+    MAX_UPLOAD_MB: 2000,
+    MAX_FILES: 20,
+    EXTENSIONS: ['.csv', '.txt', '.tsv', '.xlsx', '.xls', '.xlsm', '.zip', '.gz']
   };
 
-  const form = document.getElementById('diagForm');
-  const errorBox = document.getElementById('formError');
-  const note = document.getElementById('formNote');
+  const $ = (id) => document.getElementById(id);
+  const form = $('diagForm');
+  const steps = [...form.querySelectorAll('.wiz-step')];
+  const stepperItems = [...$('stepper').children];
+  const errorBox = $('formError');
+  let current = 0;
+  let files = [];
+
   if (CONFIG.ENDPOINT) {
-    document.getElementById('fileGroup').hidden = false;
-    note.textContent = 'Vos réponses sont envoyées directement à NRJMind.';
+    $('fileGroup').hidden = false;
+    $('formNote').textContent = 'Vos réponses sont envoyées directement à NRJMind, sur une connexion chiffrée.';
   } else {
-    note.textContent = 'Le bouton ouvre votre messagerie avec vos réponses préremplies. Rien n\'est enregistré sur ce site.';
+    $('formNote').textContent = 'Le bouton ouvre votre messagerie avec vos réponses préremplies. Rien n\'est enregistré sur ce site.';
   }
 
-  function values(name) {
-    return [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
+  // ─── NAVIGATION ENTRE LES ÉTAPES ───
+  function show(i) {
+    const back = i < current;
+    current = i;
+    steps.forEach((s, k) => { s.classList.toggle('active', k === i); s.classList.toggle('back', back && k === i); });
+    stepperItems.forEach((li, k) => {
+      li.classList.toggle('done', k < i);
+      li.classList.toggle('current', k === i);
+      li.querySelector('button').tabIndex = k < i ? 0 : -1;
+    });
+    const last = i === steps.length - 1;
+    $('prevBtn').hidden = i === 0;
+    $('nextBtn').hidden = last;
+    $('submitBtn').hidden = !last;
+    $('enterHint').hidden = last;
+    $('stepCount').textContent = `Étape ${i + 1} sur ${steps.length}`;
+    errorBox.hidden = true;
+    if (last) renderRecap();
   }
 
-  function summary() {
-    const v = id => (document.getElementById(id).value || '').trim();
-    return [
-      'Demande de diagnostic TwinOS sur export GTB',
-      '',
-      `Nom : ${v('nom')}`,
-      `Organisation : ${v('organisation')}`,
-      `Fonction : ${v('fonction')}`,
-      `Profil : ${v('profil')}`,
-      `E-mail : ${v('email')}`,
-      `Téléphone : ${v('telephone')}`,
-      '',
-      `Usage : ${v('usage')}`,
-      `Commune : ${v('ville')}`,
-      `Surface chauffée : ${v('surface')} m²`,
-      `Nombre de bâtiments : ${v('nb_batiments')}`,
-      '',
-      `Production : ${v('production')}`,
-      `Circuits : ${v('circuits')}`,
-      `Émetteurs : ${values('emetteurs').join(', ')}`,
-      '',
-      `GTB : ${v('gtb')}`,
-      `Historiques archivés : ${v('historiques')}`,
-      `Données depuis : ${v('debut')}`,
-      `Pas de temps : ${v('pas')}`,
-      `Points disponibles : ${values('points').join(', ')}`,
-      `Horaires d'occupation : ${v('horaires')}`,
-      `Prix du kWh chaleur : ${v('prix')}`,
-      '',
-      `Problème : ${v('commentaire')}`,
-      '',
-      'Accord pour le diagnostic : oui',
-      `Accord R&D (facultatif) : ${document.getElementById('consent_rd').checked ? 'oui' : 'non'}`
-    ].join('\n');
+  function scrollToCard() {
+    const top = $('stepper').getBoundingClientRect().top + scrollY - 96;
+    if (Math.abs(scrollY - top) > 40) window.scrollTo({ top, behavior: 'smooth' });
   }
 
-  function validate() {
+  function next() {
+    if (!validate(steps[current])) return;
+    show(current + 1);
+    scrollToCard();
+    const first = steps[current].querySelector('input:not([type=radio]):not([type=checkbox]):not([type=file]), textarea');
+    if (first && matchMedia('(pointer: fine)').matches) first.focus({ preventScroll: true });
+  }
+
+  $('nextBtn').addEventListener('click', next);
+  $('prevBtn').addEventListener('click', () => { show(current - 1); scrollToCard(); });
+  $('stepper').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-goto]');
+    if (b && +b.dataset.goto < current) { show(+b.dataset.goto); scrollToCard(); }
+  });
+  form.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && current < steps.length - 1) {
+      e.preventDefault();
+      next();
+    }
+  });
+
+  // ─── VALIDATION, ÉTAPE PAR ÉTAPE ───
+  const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  function validate(scope) {
     let first = null;
-    form.querySelectorAll('[required]').forEach(el => {
-      const ok = el.type === 'checkbox' ? el.checked : el.value.trim() !== '' && (el.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));
+    scope.querySelectorAll('input[required]:not([type=checkbox]), textarea[required]').forEach((el) => {
+      const v = el.value.trim();
+      const ok = v !== '' && (el.type !== 'email' || EMAIL_RE.test(v));
       el.classList.toggle('invalid', !ok);
       if (!ok && !first) first = el;
     });
+    scope.querySelectorAll('[data-required]').forEach((group) => {
+      const ok = !!form.querySelector(`input[name="${group.dataset.required}"]:checked`);
+      group.classList.toggle('invalid', !ok);
+      if (!ok && !first) first = group.querySelector('input');
+    });
+    const consent = scope.querySelector('#consent_diag');
+    if (consent) {
+      consent.classList.toggle('invalid', !consent.checked);
+      if (!consent.checked && !first) first = consent;
+    }
     if (first) {
+      const email = scope.querySelector('input[type=email]');
       errorBox.textContent = first.id === 'consent_diag'
         ? 'Merci de cocher l\'accord pour le diagnostic : sans lui, nous ne pouvons pas analyser vos données.'
-        : 'Merci de compléter les champs obligatoires signalés.';
+        : first === email && email.value.trim()
+          ? 'Cette adresse e-mail ne semble pas complète.'
+          : 'Il manque une réponse marquée d\'un astérisque.';
       errorBox.hidden = false;
       first.focus();
-      return false;
-    }
-    const files = document.getElementById('fichiers').files;
-    const total = [...files].reduce((s, f) => s + f.size, 0) / 2 ** 20;
-    if (CONFIG.ENDPOINT && total > CONFIG.MAX_UPLOAD_MB) {
-      errorBox.textContent = `Les fichiers dépassent ${CONFIG.MAX_UPLOAD_MB} Mo : envoyez la demande sans eux, puis déposez l'export via le lien proposé.`;
-      errorBox.hidden = false;
       return false;
     }
     errorBox.hidden = true;
     return true;
   }
+  form.addEventListener('input', (e) => e.target.classList.remove('invalid'));
+  form.addEventListener('change', (e) => {
+    e.target.classList.remove('invalid');
+    const group = e.target.closest('.chips');
+    if (group) group.classList.remove('invalid');
+    if (!form.querySelector('.invalid')) errorBox.hidden = true;
+  });
 
-  function showDone(sentOnline) {
-    form.hidden = true;
-    const done = document.getElementById('diagDone');
-    done.hidden = false;
-    document.getElementById('doneTitle').textContent = sentOnline ? 'Demande reçue' : 'Dernière étape : envoyez l\'e-mail';
-    document.getElementById('doneText').textContent = sentOnline
-      ? 'Merci. Nous revenons vers vous sous 2 jours ouvrés pour confirmer le démarrage.'
-      : 'Votre messagerie vient de s\'ouvrir avec vos réponses. Envoyez l\'e-mail pour que votre demande nous parvienne. Si rien ne s\'est ouvert, écrivez-nous à ' + CONFIG.CONTACT + '.';
-    if (CONFIG.DEPOT_URL) {
-      document.getElementById('depotLink').href = CONFIG.DEPOT_URL;
-      document.getElementById('depotBlock').hidden = false;
-    } else if (!sentOnline || !document.getElementById('fichiers').files.length) {
-      document.getElementById('depotFallback').hidden = false;
-    }
-    done.focus();
-    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // ─── FICHIERS : GLISSER-DÉPOSER, LISTE, RETRAIT ───
+  const fmt = (b) => b >= 2 ** 30 ? (b / 2 ** 30).toFixed(1).replace('.', ',') + ' Go' : b >= 2 ** 20 ? (b / 2 ** 20).toFixed(1).replace('.', ',') + ' Mo' : Math.max(1, Math.round(b / 1024)) + ' ko';
+  const input = $('fichiers');
+  const zone = $('dropzone');
+  function renderFiles() {
+    const list = $('fileList');
+    list.innerHTML = '';
+    files.forEach((f, i) => {
+      const li = document.createElement('li');
+      const ext = (f.name.match(/\.([a-z0-9]+)$/i) || [, '?'])[1];
+      li.innerHTML = `<span class="ext"></span><span class="nm"></span><span class="sz"></span><button type="button" aria-label="Retirer ce fichier">×</button>`;
+      li.querySelector('.ext').textContent = ext;
+      li.querySelector('.nm').textContent = f.name;
+      li.querySelector('.sz').textContent = fmt(f.size);
+      li.querySelector('button').addEventListener('click', () => { files.splice(i, 1); renderFiles(); });
+      list.appendChild(li);
+    });
+  }
+  input.addEventListener('change', () => {
+    const refused = [];
+    [...input.files].forEach((f) => {
+      const ok = CONFIG.EXTENSIONS.some((e) => f.name.toLowerCase().endsWith(e));
+      if (!ok) refused.push(f.name);
+      else if (!files.some((g) => g.name === f.name && g.size === f.size)) files.push(f);
+    });
+    input.value = '';
+    renderFiles();
+    if (refused.length) {
+      errorBox.textContent = `Format non accepté : ${refused.join(', ')}. Envoyez du CSV, de l'Excel, un zip ou un gz.`;
+      errorBox.hidden = false;
+    } else errorBox.hidden = true;
+  });
+  ['dragenter', 'dragover'].forEach((t) => zone.addEventListener(t, () => zone.classList.add('over')));
+  ['dragleave', 'drop'].forEach((t) => zone.addEventListener(t, () => zone.classList.remove('over')));
+
+  // ─── RÉCAPITULATIF ───
+  const val = (id) => ($(id).value || '').trim();
+  const picked = (name) => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
+  function renderRecap() {
+    const items = [
+      ['Organisation', val('organisation')],
+      ['Contact', val('email')],
+      ['Profil', picked('profil')[0]],
+      ['Bâtiment', [picked('usage')[0], val('ville')].filter(Boolean).join(' · ')],
+      ['Production', picked('production')[0]],
+      ['GTB', val('gtb')],
+      ['Historiques', picked('historiques')[0]],
+      ['Points', picked('points').length ? `${picked('points').length} cochés` : 'non précisés'],
+      ['Export', CONFIG.ENDPOINT ? (files.length ? `${files.length} fichier${files.length > 1 ? 's' : ''} · ${fmt(files.reduce((s, f) => s + f.size, 0))}` : 'plus tard') : 'par lien de partage']
+    ];
+    const box = $('recap');
+    box.innerHTML = '';
+    items.forEach(([k, v]) => {
+      const d = document.createElement('div');
+      d.innerHTML = '<small></small><span></span>';
+      d.querySelector('small').textContent = k;
+      d.querySelector('span').textContent = v || '—';
+      d.title = v || '';
+      box.appendChild(d);
+    });
+  }
+
+  // ─── ENVOI ───
+  function summary() {
+    return [
+      'Demande de diagnostic TwinOS sur export GTB',
+      '',
+      `Nom : ${val('nom')}`,
+      `Organisation : ${val('organisation')}`,
+      `Fonction : ${val('fonction')}`,
+      `Profil : ${picked('profil')[0] || ''}`,
+      `E-mail : ${val('email')}`,
+      `Téléphone : ${val('telephone')}`,
+      '',
+      `Usage : ${picked('usage')[0] || ''}`,
+      `Commune : ${val('ville')}`,
+      `Surface chauffée : ${val('surface')} m²`,
+      `Nombre de bâtiments : ${val('nb_batiments')}`,
+      '',
+      `Production : ${picked('production')[0] || ''}`,
+      `Circuits : ${val('circuits')}`,
+      `Émetteurs : ${picked('emetteurs').join(', ')}`,
+      '',
+      `GTB : ${val('gtb')}`,
+      `Historiques archivés : ${picked('historiques')[0] || ''}`,
+      `Données depuis : ${val('debut')}`,
+      `Pas de temps : ${picked('pas')[0] || ''}`,
+      `Points disponibles : ${picked('points').join(', ')}`,
+      `Horaires d'occupation : ${val('horaires')}`,
+      `Prix du kWh chaleur : ${val('prix')}`,
+      '',
+      `Problème : ${val('commentaire')}`,
+      '',
+      'Accord pour le diagnostic : oui',
+      `Accord R&D (facultatif) : ${$('consent_rd').checked ? 'oui' : 'non'}`
+    ].join('\n');
   }
 
   function openMail() {
-    const org = document.getElementById('organisation').value.trim();
-    const subject = `Diagnostic TwinOS · ${org}`;
-    window.location.href = `mailto:${CONFIG.CONTACT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary())}`;
+    const subject = `Diagnostic TwinOS · ${val('organisation')}`;
+    location.href = `mailto:${CONFIG.CONTACT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary())}`;
   }
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!validate()) return;
-    if (!CONFIG.ENDPOINT) { openMail(); showDone(false); return; }
-    const btn = document.getElementById('submitBtn');
-    btn.disabled = true;
-    btn.firstChild.textContent = document.getElementById('fichiers').files.length ? 'Envoi des fichiers en cours, gardez la page ouverte… ' : 'Envoi en cours… ';
-    try {
-      const data = new FormData(form);
-      data.set('emetteurs', values('emetteurs').join(', '));
-      data.set('points', values('points').join(', '));
-      data.set('consent_rd', document.getElementById('consent_rd').checked ? 'oui' : 'non');
-      data.set('_subject', `Diagnostic TwinOS · ${document.getElementById('organisation').value.trim()}`);
-      const res = await fetch(CONFIG.ENDPOINT, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
-      if (!res.ok) throw new Error(res.status);
-      showDone(true);
-    } catch (err) {
-      // Repli : l'e-mail prérempli garantit que la demande n'est pas perdue.
-      openMail();
-      showDone(false);
-    } finally {
-      btn.disabled = false;
-      btn.firstChild.textContent = 'Envoyer ma demande ';
+  function showDone(sentOnline, reference) {
+    $('wizCard').hidden = true;
+    $('stepper').hidden = true;
+    const done = $('diagDone');
+    done.hidden = false;
+    const mark = $('doneMark');
+    mark.textContent = sentOnline ? '✓' : '✉';
+    mark.classList.toggle('mail', !sentOnline);
+    $('doneTitle').textContent = sentOnline ? 'Demande reçue, merci !' : 'Dernière étape : envoyez l\'e-mail';
+    $('doneText').textContent = sentOnline
+      ? `Nous revenons vers vous sous 2 jours ouvrés à ${val('email')} pour confirmer le démarrage.`
+      : 'Votre messagerie vient de s\'ouvrir avec vos réponses. Envoyez l\'e-mail pour que votre demande nous parvienne. Si rien ne s\'est ouvert, écrivez-nous à ' + CONFIG.CONTACT + '.';
+    if (sentOnline && reference) { $('doneRefValue').textContent = reference; $('doneRef').hidden = false; }
+    if (CONFIG.DEPOT_URL && !(sentOnline && files.length)) {
+      $('depotLink').href = CONFIG.DEPOT_URL;
+      $('depotBlock').hidden = false;
+    } else if (!sentOnline || !files.length) {
+      $('depotFallback').hidden = false;
     }
+    done.focus({ preventScroll: true });
+    done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function setSending(on, label) {
+    $('submitBtn').disabled = on;
+    $('prevBtn').disabled = on;
+    $('submitLabel').textContent = label || 'Envoyer ma demande';
+  }
+
+  function send() {
+    const data = new FormData(form);
+    data.delete('emetteurs'); data.delete('points'); data.delete('consent_rd');
+    data.set('emetteurs', picked('emetteurs').join(', '));
+    data.set('points', picked('points').join(', '));
+    data.set('consent_rd', $('consent_rd').checked ? 'oui' : 'non');
+    data.set('_subject', `Diagnostic TwinOS · ${val('organisation')}`);
+    files.forEach((f) => data.append('fichiers', f, f.name));
+
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', CONFIG.ENDPOINT);
+    xhr.setRequestHeader('Accept', 'application/json');
+    if (files.length) {
+      $('progress').hidden = false;
+      xhr.upload.addEventListener('progress', (e) => {
+        if (!e.lengthComputable) return;
+        const p = Math.round((e.loaded / e.total) * 100);
+        $('progressFill').style.width = p + '%';
+        $('progressText').textContent = `${p} % · ${fmt(e.loaded)} sur ${fmt(e.total)} · gardez la page ouverte`;
+      });
+    }
+    xhr.onload = () => {
+      let body = {};
+      try { body = JSON.parse(xhr.responseText); } catch (_) {}
+      if (xhr.status >= 200 && xhr.status < 300) { showDone(true, body.reference); return; }
+      if (xhr.status === 413 || xhr.status === 415) {
+        // Fichier refusé : le visiteur peut corriger, on ne bascule pas sur l'e-mail.
+        $('progress').hidden = true;
+        setSending(false);
+        errorBox.textContent = (body.detail || 'Fichier refusé.') + ' Retirez-le, ou envoyez la demande sans fichier : nous vous dirons comment nous le transmettre.';
+        errorBox.hidden = false;
+        return;
+      }
+      fallback();
+    };
+    xhr.onerror = fallback;
+    setSending(true, files.length ? 'Envoi des fichiers…' : 'Envoi en cours…');
+    xhr.send(data);
+  }
+
+  function fallback() {
+    // Repli : l'e-mail prérempli garantit que la demande n'est pas perdue.
+    openMail();
+    showDone(false);
+    setSending(false);
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    for (let i = 0; i < steps.length; i++) {
+      if (!validate(steps[i])) { if (i !== current) { show(i); validate(steps[i]); } return; }
+    }
+    const total = files.reduce((s, f) => s + f.size, 0) / 2 ** 20;
+    if (CONFIG.ENDPOINT && (total > CONFIG.MAX_UPLOAD_MB || files.length > CONFIG.MAX_FILES)) {
+      errorBox.textContent = `Les fichiers dépassent ${CONFIG.MAX_UPLOAD_MB} Mo ou ${CONFIG.MAX_FILES} fichiers : regroupez-les dans un zip, ou envoyez la demande sans eux.`;
+      errorBox.hidden = false;
+      return;
+    }
+    if (!CONFIG.ENDPOINT) { openMail(); showDone(false); return; }
+    send();
   });
 
-  form.addEventListener('input', (e) => e.target.classList.remove('invalid'));
+  show(0);
 </script>
 </body>
 </html>
