@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='1' y='1' width='34' height='34' rx='10' fill='%231d2026' stroke='%233a3f4a'/%3E%3Crect x='6' y='8' width='10' height='20' rx='2' fill='%23efe3c8'/%3E%3Ccircle cx='21' cy='11' r='2' fill='%23ff7a59'/%3E%3Ccircle cx='25.5' cy='11' r='2' fill='%23f472b6'/%3E%3Ccircle cx='30' cy='11' r='2' fill='%234cc9f0'/%3E%3Ccircle cx='21' cy='18' r='2' fill='%236d8bff'/%3E%3Ccircle cx='25.5' cy='18' r='2' fill='%23fbbf24'/%3E%3Ccircle cx='30' cy='18' r='2' fill='%23a78bfa'/%3E%3Ccircle cx='21' cy='25' r='2' fill='%238bd450'/%3E%3Ccircle cx='25.5' cy='25' r='2' fill='%232dd4bf'/%3E%3Ccircle cx='30' cy='25' r='2' fill='%23efe3c8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<script src="mesure.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -33,12 +34,22 @@
 </nav>
 <main class="legal"><div class="container">
 <h1>Politique de confidentialité</h1>
-<p class="updated">Dernière mise à jour : 17 décembre 2026</p>
+<p class="updated">Dernière mise à jour : 27 décembre 2026</p>
 <p>Cette page explique quelles données personnelles NRJMind traite, pourquoi, et comment exercer vos droits. Pour toute question : <a href="mailto:hanif@energymind.io">hanif@energymind.io</a>.</p>
 <p>Le responsable du traitement est Hanif Laarabi, éditeur du site et porteur du projet NRJMind (voir les <a href="mentions-legales.html">mentions légales</a>).</p>
 
 <h2>Ce que ce site collecte</h2>
-<p>Ce site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience et ne charge aucune ressource depuis un service tiers (les polices sont hébergées avec le site). Le formulaire de contact n'envoie rien : il ouvre votre propre messagerie avec un message prérempli. Seul le questionnaire de diagnostic envoie des données, vers le serveur de NRJMind (voir plus bas). L'hébergeur GitHub peut conserver des journaux techniques de connexion (adresse IP) pour assurer la sécurité du service.</p>
+<p>Ce site ne dépose aucun cookie et ne charge aucune ressource depuis un service tiers (les polices sont hébergées avec le site). Il compte ses visites avec un outil développé par NRJMind (voir « Mesure d'audience »). Le formulaire de contact n'envoie rien : il ouvre votre propre messagerie avec un message prérempli. Seul le questionnaire de diagnostic envoie vos réponses, vers le serveur de NRJMind (voir plus bas). L'hébergeur GitHub peut conserver des journaux techniques de connexion (adresse IP) pour assurer la sécurité du service.</p>
+
+<h2 id="mesure">Mesure d'audience</h2>
+<p>Nous comptons les visites de ce site pour savoir ce qui est lu et améliorer les pages. L'outil est développé par NRJMind et tourne sur le serveur que NRJMind loue chez Hostinger, en France. Base légale : notre intérêt légitime à connaître la fréquentation du site.</p>
+<ul>
+  <li><strong>Ce qui est compté :</strong> pages et sections vues, temps passé, site de provenance, type d'appareil, navigateur, langue, vitesse d'affichage, erreurs techniques et étapes franchies dans les formulaires. Jamais ce que vous y écrivez.</li>
+  <li><strong>Sans cookie ni identifiant durable :</strong> pour ne pas compter deux fois la même personne dans la journée, le serveur calcule une empreinte à partir de l'adresse IP et du navigateur, avec une clé tirée au hasard chaque jour. La clé et les empreintes sont effacées à minuit. L'adresse IP n'est pas enregistrée.</li>
+  <li><strong>Conservation :</strong> seuls des totaux par jour sont gardés, 25 mois au plus. Ils ne permettent pas de vous reconnaître, ne sont croisés avec aucune autre donnée et ne sont transmis à personne.</li>
+  <li><strong>Vous pouvez refuser :</strong> le signal « Ne pas me pister » de votre navigateur est respecté, et le bouton ci-dessous arrête la mesure sur cet appareil. Votre choix est alors retenu dans votre navigateur.</li>
+</ul>
+<p><button type="button" class="btn-ghost" id="mesureBtn">Refuser la mesure</button> <span id="mesureEtat" role="status"></span></p>
 
 <h2>Les e-mails que vous nous envoyez</h2>
 <p>Si vous nous écrivez, nous conservons votre message et vos coordonnées pour vous répondre et assurer le suivi de l'échange. Base légale : nos mesures précontractuelles à votre demande et notre intérêt légitime à répondre aux demandes reçues.</p>

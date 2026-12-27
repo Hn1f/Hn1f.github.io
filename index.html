@@ -16,6 +16,7 @@
 <link rel="preload" href="fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js');</script>
+<script src="mesure.js" defer></script>
 </head>
 <body>
 
@@ -628,6 +629,7 @@
     ].filter((l, i, a) => l !== '' || i < a.length - 1).join('\n');
     location.href = `mailto:${CONTACT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     document.getElementById('sentMsg').hidden = false;
+    window.mesure?.('contact_envoi');
   });
 </script>
 </body>

@@ -16,6 +16,7 @@
 <link rel="preload" href="fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js');</script>
+<script src="mesure.js" defer></script>
 </head>
 <body>
 
@@ -399,6 +400,7 @@
       li.classList.toggle('current', k === i);
       li.querySelector('button').tabIndex = k < i ? 0 : -1;
     });
+    if (i > 0 && !back) window.mesure?.(`diag_etape_${i + 1}`);
     const last = i === steps.length - 1;
     $('prevBtn').hidden = i === 0;
     $('nextBtn').hidden = last;
@@ -470,6 +472,7 @@
     return true;
   }
   form.addEventListener('input', (e) => e.target.classList.remove('invalid'));
+  form.addEventListener('input', () => window.mesure?.('diag_debut'), { once: true });
   form.addEventListener('change', (e) => {
     e.target.classList.remove('invalid');
     const group = e.target.closest('.chips');
@@ -581,6 +584,7 @@
   }
 
   function showDone(sentOnline, reference) {
+    window.mesure?.(sentOnline ? 'diag_envoye' : 'diag_email');
     $('wizCard').hidden = true;
     $('stepper').hidden = true;
     const done = $('diagDone');
@@ -636,6 +640,7 @@
       if (xhr.status >= 200 && xhr.status < 300) { showDone(true, body.reference); return; }
       if (xhr.status === 413 || xhr.status === 415) {
         // Fichier refusé : le visiteur peut corriger, on ne bascule pas sur l'e-mail.
+        window.mesure?.('diag_refus');
         $('progress').hidden = true;
         setSending(false);
         errorBox.textContent = (body.detail || 'Fichier refusé.') + ' Retirez-le, ou envoyez la demande sans fichier : nous vous dirons comment nous le transmettre.';
