@@ -39,17 +39,25 @@
 <p>Le responsable du traitement est Hanif Laarabi, éditeur du site et porteur du projet NRJMind (voir les <a href="mentions-legales.html">mentions légales</a>).</p>
 
 <h2>Ce que ce site collecte</h2>
-<p>Ce site ne dépose aucun cookie et ne charge aucune ressource depuis un service tiers (les polices sont hébergées avec le site). Il compte ses visites avec un outil développé par NRJMind (voir « Mesure d'audience »). Le formulaire de contact n'envoie rien : il ouvre votre propre messagerie avec un message prérempli. Seul le questionnaire de diagnostic envoie vos réponses, vers le serveur de NRJMind (voir plus bas). L'hébergeur GitHub peut conserver des journaux techniques de connexion (adresse IP) pour assurer la sécurité du service.</p>
+<p>Ce site ne charge aucune ressource depuis un service tiers (les polices sont hébergées avec le site). Il ne dépose un cookie que si vous l'acceptez, pour mesurer sa fréquentation (voir « Mesure d'audience et cookie »). Le formulaire de contact n'envoie rien : il ouvre votre propre messagerie avec un message prérempli. Seul le questionnaire de diagnostic envoie vos réponses, vers le serveur de NRJMind (voir plus bas). L'hébergeur GitHub peut conserver des journaux techniques de connexion (adresse IP) pour assurer la sécurité du service.</p>
 
-<h2 id="mesure">Mesure d'audience</h2>
-<p>Nous comptons les visites de ce site pour savoir ce qui est lu et améliorer les pages. L'outil est développé par NRJMind et tourne sur le serveur que NRJMind loue chez Hostinger, en France. Base légale : notre intérêt légitime à connaître la fréquentation du site.</p>
+<h2 id="mesure">Mesure d'audience et cookie</h2>
+<p>Nous suivons la fréquentation de ce site pour savoir d'où viennent nos visiteurs, ce qu'ils lisent et ce qui les bloque. L'outil est développé par NRJMind et tourne sur le serveur que NRJMind loue chez Hostinger, en France. Rien n'est transmis à un tiers.</p>
 <ul>
-  <li><strong>Ce qui est compté :</strong> pages et sections vues, temps passé, site de provenance, type d'appareil, navigateur, langue, vitesse d'affichage, erreurs techniques et étapes franchies dans les formulaires. Jamais ce que vous y écrivez.</li>
-  <li><strong>Sans cookie ni identifiant durable :</strong> pour ne pas compter deux fois la même personne dans la journée, le serveur calcule une empreinte à partir de l'adresse IP et du navigateur, avec une clé tirée au hasard chaque jour. La clé et les empreintes sont effacées à minuit. L'adresse IP n'est pas enregistrée.</li>
-  <li><strong>Conservation :</strong> seuls des totaux par jour sont gardés, 25 mois au plus. Ils ne permettent pas de vous reconnaître, ne sont croisés avec aucune autre donnée et ne sont transmis à personne.</li>
-  <li><strong>Vous pouvez refuser :</strong> le signal « Ne pas me pister » de votre navigateur est respecté, et le bouton ci-dessous arrête la mesure sur cet appareil. Votre choix est alors retenu dans votre navigateur.</li>
+  <li><strong>Sans votre accord, des totaux anonymes :</strong> pages et sections vues, temps passé, provenance, pays et ville approximative, type d'appareil, navigateur, langue, boutons cliqués, champs de formulaire remplis (leur nom, jamais leur contenu), vitesse et erreurs. Pour ne pas vous compter deux fois dans la journée, le serveur calcule une empreinte à partir de l'adresse IP et du navigateur, avec une clé tirée au hasard chaque jour ; la clé et les empreintes sont effacées à minuit. Base légale : notre intérêt légitime. Conservation : 25 mois au plus.</li>
+  <li><strong>Avec votre accord, un cookie :</strong> « nrj_visiteur » contient un numéro tiré au hasard et dure 13 mois. Il relie vos pages entre elles et vous reconnaît à votre retour. Nous voyons alors le détail de chaque visite : heure, provenance, pages, temps passé, actions, ville approximative et réseau utilisé, qui peut être celui de votre entreprise. Base légale : votre consentement. Conservation : 13 mois.</li>
+  <li><strong>Votre adresse IP</strong> sert à estimer la ville et le réseau au moment de la visite, à partir de bases installées sur notre serveur (données <a href="https://db-ip.com" rel="noopener">DB-IP</a>). Elle n'est pas enregistrée.</li>
+  <li><strong>Vous pouvez changer d'avis à tout moment</strong> avec les boutons ci-dessous. Votre choix est retenu dans votre navigateur ; nous ne vous reposons pas la question avant 6 mois. Le signal « Ne pas me pister » de votre navigateur coupe toute mesure.</li>
 </ul>
-<p><button type="button" class="btn-ghost" id="mesureBtn">Refuser la mesure</button> <span id="mesureEtat" role="status"></span></p>
+<div id="mesureReglages" class="cookie-settings" hidden>
+  <p id="mesureEtat" role="status"></p>
+  <div class="cookie-actions">
+    <button type="button" class="btn-ghost" data-choix="oui">Accepter le cookie</button>
+    <button type="button" class="btn-ghost" data-choix="refus">Refuser le cookie</button>
+    <button type="button" class="btn-ghost" data-choix="non">Refuser toute mesure</button>
+    <button type="button" class="btn-ghost" data-effacer>Effacer mes visites</button>
+  </div>
+</div>
 
 <h2>Les e-mails que vous nous envoyez</h2>
 <p>Si vous nous écrivez, nous conservons votre message et vos coordonnées pour vous répondre et assurer le suivi de l'échange. Base légale : nos mesures précontractuelles à votre demande et notre intérêt légitime à répondre aux demandes reçues.</p>
@@ -96,6 +104,7 @@
       <a href="./">Accueil</a>
       <a href="mentions-legales.html">Mentions légales</a>
       <a href="confidentialite.html">Confidentialité</a>
+      <a href="confidentialite.html#mesure">Cookie</a>
       <a href="./#contact">Contact</a>
     </div>
   </div>

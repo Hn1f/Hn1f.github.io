@@ -545,3 +545,23 @@ footer.site .spectre-line { opacity: .4; height: 1px; margin-bottom: 32px; }
   .hero-sub { font-size: 16.5px; }
   .wiz-nav .kbd { display: none; }
 }
+
+/* ─── COOKIE DE MESURE ─── */
+.cookie-bar {
+  position: fixed; z-index: 60; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  max-width: 760px; margin: 0 auto; padding: 16px 18px;
+  display: flex; align-items: center; gap: 18px;
+  background: #1d2026; border: 1px solid #3a3f4a; border-radius: 14px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+}
+.cookie-bar p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--t-300); }
+.cookie-bar strong { color: #fff; }
+.cookie-bar a { color: inherit; text-decoration: underline; }
+.cookie-actions { display: flex; flex-wrap: wrap; gap: 10px; flex: none; }
+.cookie-bar .cookie-actions button { min-width: 112px; justify-content: center; }
+.cookie-settings .cookie-actions { margin-top: 12px; }
+.cookie-actions button[aria-pressed="true"] { border-color: #efe3c8; color: #fff; }
+.cookie-actions button[hidden] { display: none; }
+@media (max-width: 640px) {
+  .cookie-bar { flex-direction: column; align-items: stretch; gap: 12px; }
+  .cookie-bar .cookie-actions button { flex: 1; }
+}
